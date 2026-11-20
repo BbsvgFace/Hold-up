@@ -863,11 +863,27 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
 .n-y{background:#FFF0A6}.n-p{background:#FFD5DD}.n-b{background:#D3E6FF}.n-g{background:#D4F1DA}.n-o{background:#FFDFC0}.n-l{background:#E5DBFF}
 @media(hover:none){.note:hover{box-shadow:0 1px 1px rgba(14,16,20,.06),0 8px 18px -6px rgba(14,16,20,.18)}}
 @media(prefers-reduced-motion:reduce){.note,.note.anim{transition:none}}
+/* comments round */
+.n-y0{background:#FFEE96}.n-y1{background:#FFF3B0}.n-y2{background:#FFE77E}
+nav .lg .by{font-weight:300;color:inherit;opacity:.72;margin-left:2px}
+nav .lk{gap:4px}
+nav .lk a{padding:7px 12px;border-radius:100px;transition:background .2s,color .2s,box-shadow .2s}
+nav .lk a:hover,nav.solid .lk a:hover{background:#F84464;color:#fff;box-shadow:0 0 0 4px rgba(248,68,100,.14),0 6px 18px rgba(248,68,100,.45)}
+#bms .legend>div{text-align:center;color:#0E1014}
+#bms .legend>div b{color:#0E1014}
+#bms .chip,#bms .chip b{color:#0E1014}
+.endlite .o{transition:background .25s,box-shadow .25s,transform .25s,color .25s}
+.endlite .o p,.endlite .o b{transition:color .25s}
+.endlite .o .ic{transition:background .25s,color .25s}
+.endlite .o:hover{background:#F84464;transform:translateY(-4px);box-shadow:0 0 0 5px rgba(248,68,100,.12),0 16px 36px rgba(248,68,100,.4)}
+.endlite .o:hover b,.endlite .o:hover p{color:#fff}
+.endlite .o:hover .ic{background:rgba(255,255,255,.22);color:#fff}
+@media(hover:none){.endlite .o:hover{background:#fff;transform:none;box-shadow:0 10px 30px rgba(40,36,90,.07),0 2px 6px rgba(40,36,90,.04)}.endlite .o:hover b{color:inherit}.endlite .o:hover p{color:var(--body)}.endlite .o:hover .ic{background:#FDECEF;color:#DC354B}}
 </style>
 </head>
 <body>
 <nav id="nav"><div class="in">
-  <a class="lg" href="#top">Bhargav Ram</a>
+  <a class="lg" href="#top">Hold up <span class="by">by Bhargav Ram</span></a>
   <div class="lk">
     <a href="#bms">BookMyShow</a>
     <a href="#people">People</a>
@@ -1141,14 +1157,13 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
   <h2>What does the internet say <span class="dim">about BookMyShow?</span></h2>
   <div class="board rv" id="board">
     <div class="bd-ui"><span class="bd-hint">Drag the notes around</span><button class="bd-rs" type="button">Tidy up</button></div>
-    <div class="note n-y" style="--r:-2.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">0%</span><b>of reviews ask for split payment</b><p>Seats are lost before checkout, where reviews can't see it.</p><span class="tag">The pain is the seats</span></div>
-    <div class="note n-p" style="--r:1.6deg" tabindex="0" aria-roledescription="movable note"><span class="k">38%</span><b>of complaints are about support</b><p>Refunds next at 26%. Every unclear state becomes a ticket.</p><span class="tag">Keep states obvious</span></div>
-    <div class="note n-b" style="--r:-1.1deg" tabindex="0" aria-roledescription="movable note"><span class="k">4.7 vs 1.3</span><b>app-store vs complaint-site ratings</b><p>The anger comes after money moves.</p><span class="tag">Get money right</span></div>
-    <div class="note n-g" style="--r:2.4deg" tabindex="0" aria-roledescription="movable note"><span class="k">₹46</span><b>fee on a ₹280 seat</b><p>16.4% of the ticket. An unsold held seat loses it.</p><span class="tag">No free holds</span></div>
-    <div class="note n-o" style="--r:1.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">8% → 3.7%</span><b>no-shows once a deposit is taken</b><p>Restaurants on Tock; prepaid fell to 0.89%.</p><span class="tag">Deposits work</span></div>
-    <div class="note n-l" style="--r:-2deg" tabindex="0" aria-roledescription="movable note"><span class="k">&lt;5%</span><b>resale with verified buyers</b><p>Down from 20–30% when tickets are tied to real people.</p><span class="tag">Identity beats limits</span></div>
-    <div class="note n-y" style="--r:2deg" tabindex="0" aria-roledescription="movable note"><span class="k">49</span><b>accounts one broker used</b><p>To beat a 6-ticket cap (FTC). Caps alone don't stop scalpers.</p><span class="tag">Verify the person</span></div>
-    <div class="note n-b" style="--r:-1.4deg" tabindex="0" aria-roledescription="movable note"><span class="k">48 h</span><b>Festicket's “Pay with Friends” window</b><p>The lead holds; an unpaid share costs a deposit. Too long for movies.</p><span class="tag">Precedent exists</span></div>
+    <div class="note n-y1" style="--r:1.6deg" tabindex="0" aria-roledescription="movable note"><span class="k">38%</span><b>of complaints are about support</b><p>Refunds next at 26%. Every unclear state becomes a ticket.</p><span class="tag">Keep states obvious</span></div>
+    <div class="note n-y2" style="--r:-1.1deg" tabindex="0" aria-roledescription="movable note"><span class="k">4.7 vs 1.3</span><b>app-store vs complaint-site ratings</b><p>The anger comes after money moves.</p><span class="tag">Get money right</span></div>
+    <div class="note n-y0" style="--r:2.4deg" tabindex="0" aria-roledescription="movable note"><span class="k">₹46</span><b>fee on a ₹280 seat</b><p>16.4% of the ticket. An unsold held seat loses it.</p><span class="tag">No free holds</span></div>
+    <div class="note n-y1" style="--r:1.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">8% → 3.7%</span><b>no-shows once a deposit is taken</b><p>Restaurants on Tock; prepaid fell to 0.89%.</p><span class="tag">Deposits work</span></div>
+    <div class="note n-y2" style="--r:-2deg" tabindex="0" aria-roledescription="movable note"><span class="k">&lt;5%</span><b>resale with verified buyers</b><p>Down from 20–30% when tickets are tied to real people.</p><span class="tag">Identity beats limits</span></div>
+    <div class="note n-y0" style="--r:2deg" tabindex="0" aria-roledescription="movable note"><span class="k">49</span><b>accounts one broker used</b><p>To beat a 6-ticket cap (FTC). Caps alone don't stop scalpers.</p><span class="tag">Verify the person</span></div>
+    <div class="note n-y1" style="--r:-1.4deg" tabindex="0" aria-roledescription="movable note"><span class="k">48 h</span><b>Festicket's “Pay with Friends” window</b><p>The lead holds; an unpaid share costs a deposit. Too long for movies.</p><span class="tag">Precedent exists</span></div>
   </div>
   <p class="src">Sources: 39 hand-coded reviews from the <a href="https://apps.apple.com/in/app/id405894842" target="_blank" rel="noopener">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.bt.bms" target="_blank" rel="noopener">Google Play</a>, <a href="https://www.trustpilot.com/review/www.bookmyshow.com" target="_blank" rel="noopener">Trustpilot</a> and <a href="https://www.mouthshut.com/" target="_blank" rel="noopener">MouthShut</a>, ratings checked 19 Nov 2026; <a href="https://medium.com/@nickkokonas/fake-reservations-are-just-an-ot-appetizer-e5b143fb751a" target="_blank" rel="noopener">Tock no-show data, 2017</a> (vendor-reported); <a href="https://www.nbcnews.com/pop-culture/ticketmaster-says-verified-fan-registration-doesnt-measure-fandom-fans-rcna81187" target="_blank" rel="noopener">Ticketmaster Verified Fan</a>; <a href="https://www.ftc.gov/node/297636" target="_blank" rel="noopener">FTC v. Key Investment Group</a>; <a href="https://techcrunch.com/2019/09/18/with-a-little-help-from-my-friends/amp/" target="_blank" rel="noopener">Festicket “Pay with Friends”</a>.</p>
 </div></section>
@@ -1273,7 +1288,7 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
 <section class="sec alt" id="hmw"><div class="w">
   <div class="hd"><span class="eyebrow kick">What are we really solving?</span></div>
   <div class="hmw">
-    <p class="q rv">How do we ensure that <span>no money is lost</span> and users get a <span>less risky way</span> of booking movies together?</p>
+    <p class="q rv">How might we ensure that <span>no money is lost</span> and users get a <span>less risky way</span> of booking movies together?</p>
     <div class="ps rv"><h4>Problem statement</h4><p>Group movie plans stall because securing seats means one person pays for everyone before the group has committed, so the organiser either takes on the risk or waits and loses good seats together.</p></div>
   </div>
 </div></section>
