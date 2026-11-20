@@ -1188,7 +1188,7 @@ const $=s=&gt;document.querySelector(s), $$=s=&gt;[...document.querySelectorAll(
 const state={flow:&quot;org&quot;,seats:5,reserve:2,mode:&quot;group&quot;,picked:[],fnb:{},smile:false,paidFor:[],returning:false,friendPaid:false};
 
 const FLOWS={
-  org:[[&quot;splash&quot;,&quot;Splash&quot;],[&quot;home&quot;,&quot;Home&quot;],[&quot;detail&quot;,&quot;Movie detail&quot;],[&quot;showtimes&quot;,&quot;Showtimes&quot;],[&quot;seatcount&quot;,&quot;How many seats&quot;],[&quot;bookingtype&quot;,&quot;Booking type&quot;],[&quot;reserve&quot;,&quot;How many to hold&quot;],[&quot;seatmap&quot;,&quot;Seat layout&quot;],[&quot;fnb&quot;,&quot;Grab a bite&quot;],[&quot;confirm&quot;,&quot;Confirm booking&quot;],[&quot;tickets&quot;,&quot;Share your ticket&quot;]],
+  org:[[&quot;splash&quot;,&quot;Splash&quot;],[&quot;home&quot;,&quot;Home&quot;],[&quot;detail&quot;,&quot;Movie detail&quot;],[&quot;showtimes&quot;,&quot;Showtimes&quot;],[&quot;seatcount&quot;,&quot;How many seats&quot;],[&quot;bookingtype&quot;,&quot;Booking type&quot;],[&quot;reserve&quot;,&quot;How many to hold&quot;],[&quot;seatmap&quot;,&quot;Seat layout&quot;],[&quot;fnb&quot;,&quot;Grab a bite&quot;],[&quot;confirm&quot;,&quot;Confirm booking&quot;],[&quot;payment&quot;,&quot;Payment&quot;],[&quot;tickets&quot;,&quot;Share your ticket&quot;]],
   fr:[[&quot;sms&quot;,&quot;SMS from BookMyShow&quot;],[&quot;phone&quot;,&quot;Verify number&quot;],[&quot;otp&quot;,&quot;OTP&quot;],[&quot;yt&quot;,&quot;Your tickets&quot;],[&quot;fnb&quot;,&quot;Grab a bite&quot;],[&quot;confirm&quot;,&quot;Confirm booking&quot;],[&quot;payment&quot;,&quot;Payment&quot;],[&quot;fticket&quot;,&quot;Your ticket&quot;]]
 };
 
@@ -1219,7 +1219,8 @@ function updateSide(){
   $(&quot;#f-org&quot;).classList.toggle(&quot;on&quot;,state.flow===&quot;org&quot;); $(&quot;#f-fr&quot;).classList.toggle(&quot;on&quot;,state.flow===&quot;fr&quot;);
 }
 function prep(id){ // make sure state is valid when jumping straight to a step
-  if([&quot;confirm&quot;,&quot;tickets&quot;].includes(id)&amp;&amp;state.flow===&quot;org&quot;&amp;&amp;state.picked.length&lt;state.seats) autoPick();
+  if([&quot;confirm&quot;,&quot;payment&quot;,&quot;tickets&quot;].includes(id)&amp;&amp;state.flow===&quot;org&quot;&amp;&amp;state.picked.length&lt;state.seats) autoPick();
+  if(id===&quot;payment&quot;&amp;&amp;state.flow===&quot;org&quot;) $(&quot;#pay-amt&quot;).textContent=inr(totals().grand)+&quot;.00&quot;;
 }
 function jump(id){ closeSheet(true); prep(id); stack=[]; show(id,&quot;fade&quot;); }
 function startFlow(f){ resetState(); state.flow=f; stack=[]; closeSheet(true); show(f===&quot;org&quot;?&quot;splash&quot;:&quot;sms&quot;,&quot;fade&quot;); if(f===&quot;org&quot;) splashTimer(); }
@@ -1455,14 +1456,16 @@ function renderConfirm(){
   $(&quot;#cf-total&quot;).textContent=inr(total); $(&quot;#cf-sub&quot;).textContent=sub; $(&quot;#cf-pay&quot;).textContent=state.flow===&quot;fr&quot;?&quot;Continue&quot;:&quot;Pay &quot;+inr(total);
 }
 $(&quot;#cf-pay&quot;).onclick=()=&gt;{
-  if(state.flow===&quot;fr&quot;){ $(&quot;#pay-amt&quot;).textContent=$(&quot;#cf-total&quot;).textContent+&quot;.00&quot;; go(&quot;payment&quot;); return; }
+  $(&quot;#pay-amt&quot;).textContent=$(&quot;#cf-total&quot;).textContent+&quot;.00&quot;; go(&quot;payment&quot;);
+};
+function orgPaid(){
   loader(&quot;Processing payment…&quot;,900,()=&gt;{
     openSheet(`&lt;div class=&quot;sh-h&quot; style=&quot;padding-top:26px&quot;&gt;&lt;div style=&quot;width:64px;height:64px;border-radius:50%;background:var(--green-tint);display:grid;place-items:center;margin:0 auto 12px;animation:pop .4s var(--ease)&quot;&gt;&lt;svg width=&quot;30&quot; height=&quot;30&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#15803D&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M4 12.5l5.5 5.5L20 7&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;h2&gt;Payment successful&lt;/h2&gt;&lt;p&gt;${$(&quot;#cf-total&quot;).textContent} paid · ${totals().paidSeats.length} tickets confirmed${held()?`, ${held()} seats held`:&quot;&quot;}&lt;/p&gt;&lt;/div&gt;
       &lt;div class=&quot;sh-b&quot;&gt;${held()?`&lt;div class=&quot;infonote&quot; style=&quot;margin:6px 0 0&quot;&gt;${ic(&quot;clock&quot;,16)} ${pendingLine(totals().heldSeats)}&lt;/div&gt;`:&quot;&quot;}&lt;/div&gt;
       &lt;div class=&quot;sh-f&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;vt&quot;&gt;View tickets&lt;/button&gt;&lt;/div&gt;`);
     $(&quot;#vt&quot;).onclick=()=&gt;{closeSheet();setTimeout(()=&gt;go(&quot;tickets&quot;,&quot;up&quot;),120);};
   });
-};
+}
 
 /* ===== tickets ===== */
 function qr(seed,size=112){const N=21,c=size/N;let r=0;for(const ch of seed)r=(r*31+ch.charCodeAt(0))&gt;&gt;&gt;0;const rnd=()=&gt;{r^=r&lt;&lt;13;r&gt;&gt;&gt;=0;r^=r&gt;&gt;17;r^=r&lt;&lt;5;r&gt;&gt;&gt;=0;return r/4294967296;};let o=&quot;&quot;;
@@ -1555,7 +1558,7 @@ function startOtp(){
 $(&quot;#otp-cta&quot;).onclick=()=&gt;loader(&quot;Verifying…&quot;,700,()=&gt;go(&quot;yt&quot;));
 function renderYT(){ $(&quot;#yt-card&quot;).innerHTML=`&lt;div class=&quot;gt&quot;&gt;${ticketHTML(&quot;K13&quot;,&quot;pend&quot;,{friend:true})}&lt;/div&gt;`; startCountdown(); }
 document.addEventListener(&quot;click&quot;,e=&gt;{ if(e.target.closest(&#x27;[data-go=&quot;__fr_terms&quot;]&#x27;)){e.stopImmediatePropagation();openTerms(false);} },true);
-$$(&quot;[data-pay]&quot;).forEach(r=&gt;r.onclick=()=&gt;loader(&quot;Paying with UPI…&quot;,1100,()=&gt;{state.friendPaid=true;go(&quot;fticket&quot;,&quot;up&quot;);}));
+$$(&quot;[data-pay]&quot;).forEach(r=&gt;r.onclick=()=&gt;{if(state.flow!==&quot;fr&quot;){orgPaid();return;}loader(&quot;Paying with UPI…&quot;,1100,()=&gt;{state.friendPaid=true;go(&quot;fticket&quot;,&quot;up&quot;);});});
 function renderFTicket(){ $(&quot;#fcarousel&quot;).innerHTML=`&lt;div class=&quot;gt confirmed-now&quot;&gt;${ticketHTML(&quot;K13&quot;,&quot;ok&quot;,{noAct:true})}&lt;/div&gt;`; }
 $(&quot;#ft-x&quot;).onclick=()=&gt;toast(ic(&quot;check&quot;,16)+&quot; You&#x27;re all set. See you at the show!&quot;);
 
