@@ -190,6 +190,30 @@ footer ul{list-style:none} footer li{margin-bottom:7px}
 footer li a{font-size:14.5px;color:var(--body)} footer li a:hover{color:var(--ink)}
 footer .cr{margin-top:36px;font-size:14px;color:var(--body)}
 @media(max-width:700px){footer .in{grid-template-columns:1fr 1fr}footer .br{grid-column:1/-1}}
+
+/* sticky-note board (current experience) */
+.board{position:relative;margin-top:clamp(28px,4vw,44px);background-color:#fff;background-image:radial-gradient(rgba(14,16,20,.13) 1px,transparent 1.2px);background-size:22px 22px;border:1px solid var(--line);border-radius:24px;min-height:520px;overflow:hidden;box-shadow:0 1px 2px rgba(14,16,20,.04),0 12px 32px rgba(14,16,20,.05)}
+.bd-ui{position:absolute;top:14px;left:18px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1;pointer-events:none}
+.bd-hint{font-size:12.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.bd-hint::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20'/%3E%3C/svg%3E") center/contain no-repeat}
+.bd-rs{pointer-events:auto;font:500 12.5px/1 var(--F);color:#0E1014;background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 14px;cursor:pointer;transition:border-color .15s,color .15s}
+.bd-rs:hover{border-color:#F84464;color:#F84464}
+.note{position:absolute;left:0;top:0;width:240px;padding:26px 20px 20px;border-radius:4px 4px 18px 4px;transform:rotate(var(--r,0deg));box-shadow:0 1px 1px rgba(14,16,20,.06),0 8px 18px -6px rgba(14,16,20,.18);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .18s ease,box-shadow .18s ease;outline:none}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:20px;margin-left:-36px;background:rgba(255,255,255,.55);border:1px solid rgba(14,16,20,.06);transform:rotate(calc(var(--r,0deg) * -1.4));box-shadow:0 1px 2px rgba(14,16,20,.05)}
+.note:hover{box-shadow:0 1px 1px rgba(14,16,20,.06),0 14px 26px -8px rgba(14,16,20,.24)}
+.note:focus-visible{box-shadow:0 0 0 3px rgba(248,68,100,.45),0 8px 18px -6px rgba(14,16,20,.18)}
+.note.lift{cursor:grabbing;transform:rotate(0deg) scale(1.04);box-shadow:0 2px 4px rgba(14,16,20,.08),0 26px 40px -12px rgba(14,16,20,.32);transition:transform .12s ease,box-shadow .12s ease}
+.note.anim{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),transform .18s ease}
+.note .k{display:block;font-family:var(--F);font-weight:400;font-size:30px;letter-spacing:-.02em;line-height:1.05;color:#0E1014}
+.note b{display:block;font-size:14.5px;line-height:1.4;margin:8px 0 6px;color:#0E1014;font-weight:600}
+.note p{font-size:13.5px;line-height:1.5;color:rgba(14,16,20,.72);margin:0}
+.note .tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(14,16,20,.78);background:rgba(255,255,255,.6);border-radius:100px;padding:4px 9px}
+.n-y{background:#FFF0A6}.n-p{background:#FFD5DD}.n-b{background:#D3E6FF}.n-g{background:#D4F1DA}.n-o{background:#FFDFC0}.n-l{background:#E5DBFF}
+@media(hover:none){.note:hover{box-shadow:0 1px 1px rgba(14,16,20,.06),0 8px 18px -6px rgba(14,16,20,.18)}}
+@media(prefers-reduced-motion:reduce){.note,.note.anim{transition:none}}
+.n-y0{background:#FFEE96}.n-y1{background:#FFF3B0}.n-y2{background:#FFE77E}
+.n-y0{background:#FFEE96}.n-y1{background:#FFF3B0}.n-y2{background:#FFE77E}
+#current .board{min-height:0;width:min(1120px,calc(100vw - 40px));margin-left:calc(50% - min(560px,50vw - 20px))}
 </style>
 </head>
 <body>
@@ -246,12 +270,13 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body)}
   <span class="eyebrow"><span class="n">02</span>The current experience</span>
   <h2>BookMyShow lets one person <span class="g">book and pay for the entire group.</span></h2>
   <p class="b">Here's what happens when a group tries to book tickets together.</p>
-  <ul class="bl">
-    <li><i>01</i><div><b>One person makes the booking.</b> The organiser selects all the seats and pays for everyone.</div></li>
-    <li><i>02</i><div><b>Payments happen outside BookMyShow.</b> Friends repay through UPI, often after multiple reminders.</div></li>
-    <li><i>03</i><div><b>Seats have only two outcomes.</b> They're either available or booked. There's no way to reserve a seat while waiting for someone to confirm.</div></li>
-    <li><i>04</i><div><b>Waiting comes at a cost.</b> By the time everyone is ready, the preferred seats may already be taken.</div></li>
-  </ul>
+  <div class="board" id="board">
+    <div class="bd-ui"><span class="bd-hint">Drag the notes around</span><button class="bd-rs" type="button">Tidy up</button></div>
+    <div class="note n-y0" style="--r:-2.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">01</span><b>One person makes the booking.</b><p>The organiser selects all the seats and pays for everyone.</p></div>
+    <div class="note n-y1" style="--r:1.6deg" tabindex="0" aria-roledescription="movable note"><span class="k">02</span><b>Payments happen outside BookMyShow.</b><p>Friends repay through UPI, often after multiple reminders.</p></div>
+    <div class="note n-y2" style="--r:-1.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">03</span><b>Seats have only two outcomes.</b><p>They're either available or booked. There's no way to reserve a seat while waiting for someone to confirm.</p></div>
+    <div class="note n-y1" style="--r:2.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">04</span><b>Waiting comes at a cost.</b><p>By the time everyone is ready, the preferred seats may already be taken.</p></div>
+  </div>
 </div></section>
 
 <!-- 03 GAP -->
@@ -1754,6 +1779,58 @@ document.addEventListener(&#x27;keydown&#x27;,_stopNudge,true);
 const nav=document.getElementById('nav'), hero=document.getElementById('top');
 new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),
   {rootMargin:'-64px 0px 0px 0px'}).observe(hero);
+</script>
+<script>
+/* sticky-note board */
+(function(){
+  const bd=document.getElementById('board'); if(!bd)return;
+  const notes=[...bd.querySelectorAll('.note')], touch=matchMedia('(hover:none)').matches;
+  if(touch)bd.querySelector('.bd-hint').textContent='Press and hold a note to move it';
+  let z=10, lastW=0;
+  const J=[[-6,4],[8,-6],[-4,10],[6,0],[4,-4],[-8,6],[2,8],[-2,-6]];
+  function layout(anim){
+    const W=bd.clientWidth; if(!W)return; lastW=W;
+    const pad=W<600?16:28, top=W<600?58:66, gap=W<600?22:30;
+    const cols=W>=1000?4:W>=680?3:W>=440?2:1;
+    const nw=cols===1?Math.min(290,W-pad*2-30):Math.min(256,(W-pad*2-gap*(cols-1))/cols);
+    const tw=cols*nw+gap*(cols-1), x0=(W-tw)/2;
+    notes.forEach(n=>{n.style.width=nw+'px';n.classList.toggle('anim',!!anim);});
+    let y=top;
+    for(let i=0;i<notes.length;i+=cols){
+      const row=notes.slice(i,i+cols); let h=0;
+      row.forEach((n,j)=>{const k=i+j, jx=cols===1?(k%2?14:-14):J[k%8][0], jy=J[k%8][1];
+        n.style.left=Math.max(4,x0+j*(nw+gap)+jx)+'px'; n.style.top=(y+jy)+'px'; h=Math.max(h,n.offsetHeight);});
+      y+=h+gap;
+    }
+    bd.style.height=(y-gap+pad+10)+'px';
+    notes.forEach(n=>n.style.zIndex='');
+    if(anim)setTimeout(()=>notes.forEach(n=>n.classList.remove('anim')),500);
+  }
+  const clampPos=(n,x,y)=>[Math.max(0,Math.min(bd.clientWidth-n.offsetWidth,x)),Math.max(0,Math.min(bd.clientHeight-n.offsetHeight,y))];
+  let cur=null, ox=0, oy=0;
+  const start=(n,cx,cy)=>{const r=bd.getBoundingClientRect(); cur=n; ox=cx-r.left-n.offsetLeft; oy=cy-r.top-n.offsetTop; n.classList.remove('anim'); n.classList.add('lift'); n.style.zIndex=++z;};
+  const move=(cx,cy)=>{if(!cur)return; const r=bd.getBoundingClientRect(); const [x,y]=clampPos(cur,cx-r.left-ox,cy-r.top-oy); cur.style.left=x+'px'; cur.style.top=y+'px';};
+  const end=()=>{if(cur)cur.classList.remove('lift'); cur=null;};
+  notes.forEach(n=>{
+    n.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return; e.preventDefault(); n.setPointerCapture(e.pointerId); start(n,e.clientX,e.clientY);});
+    n.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&cur===n)move(e.clientX,e.clientY);});
+    n.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')end();});
+    n.addEventListener('lostpointercapture',e=>{if(e.pointerType!=='touch')end();});
+    let t=null, sx=0, sy=0;
+    n.addEventListener('touchstart',e=>{const p=e.touches[0]; sx=p.clientX; sy=p.clientY; clearTimeout(t);
+      t=setTimeout(()=>{start(n,sx,sy); if(navigator.vibrate)navigator.vibrate(8);},260);},{passive:true});
+    n.addEventListener('touchmove',e=>{const p=e.touches[0];
+      if(cur===n){e.preventDefault(); move(p.clientX,p.clientY);} else if(Math.hypot(p.clientX-sx,p.clientY-sy)>8)clearTimeout(t);},{passive:false});
+    const tend=()=>{clearTimeout(t); if(cur===n)end();};
+    n.addEventListener('touchend',tend); n.addEventListener('touchcancel',tend);
+    n.addEventListener('contextmenu',e=>{if(touch)e.preventDefault();});
+    n.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key]; if(!d)return; e.preventDefault();
+      n.style.zIndex=++z; const [x,y]=clampPos(n,n.offsetLeft+d[0],n.offsetTop+d[1]); n.style.left=x+'px'; n.style.top=y+'px';});
+  });
+  bd.querySelector('.bd-rs').addEventListener('click',()=>layout(true));
+  new ResizeObserver(()=>{if(Math.abs(bd.clientWidth-lastW)>2)layout(false);}).observe(bd);
+  layout(false); if(document.fonts)document.fonts.ready.then(()=>layout(false));
+})();
 </script>
 </body>
 </html>
