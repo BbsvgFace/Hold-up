@@ -963,6 +963,26 @@ nav .lg,nav .lk a,nav .nb{white-space:nowrap}
 .hyp2 .post p{margin:0}
 @media(max-width:720px){.hyp2 .hh{display:none}.hyp2 .r{grid-template-columns:1fr;gap:10px}.hyp2 .pre::before{content:"Prior assumption";display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body);margin-bottom:4px}.hyp2 .post::before{content:"After the interviews";display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body)}}
 .hyp2 .post .vd{align-self:flex-start!important;margin:0!important;justify-self:auto}
+/* ---- hamburger menu (narrow screens) ---- */
+nav .in{position:relative}
+nav .hb{display:none;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);cursor:pointer;place-items:center;padding:0;margin-left:6px;transition:background .2s}
+nav.solid .hb{background:rgba(14,16,20,.06)}
+nav .hb span{position:relative;display:block;width:16px;height:1.6px;border-radius:2px;background:#fff;transition:background .2s}
+nav .hb span::before,nav .hb span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;border-radius:2px;background:inherit;transition:transform .25s ease,top .25s ease}
+nav .hb span::before{top:-5px}nav .hb span::after{top:5px}
+nav.solid .hb span{background:#0E1014}
+nav.open .hb span{background:transparent!important}
+nav.open .hb span::before{top:0;transform:rotate(45deg);background:#fff}
+nav.open .hb span::after{top:0;transform:rotate(-45deg);background:#fff}
+nav.solid.open .hb span::before,nav.solid.open .hb span::after{background:#0E1014}
+nav .mnav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;padding:10px;background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(14,16,20,.18),0 2px 6px rgba(14,16,20,.06);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+nav.open .mnav{opacity:1;transform:none}
+nav .mnav a{display:block;padding:14px 16px;border-radius:14px;font-size:16px;font-weight:500;color:#0E1014;transition:background .15s,color .15s}
+nav .mnav a:hover,nav .mnav a:active{background:#F4F6F9;color:#F84464}
+nav .mnav a.cta{margin-top:6px;text-align:center;background:#F84464;color:#fff;font-weight:600}
+nav .mnav a.cta:hover{background:#E23A58;color:#fff}
+@media(max-width:960px){nav .hb{display:grid}nav .mnav{display:flex}nav:not(.open) .mnav{pointer-events:none}}
+@media(max-width:600px){nav .in>.nb{display:none}nav .in{padding-right:6px!important}nav .lg{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1495,6 +1515,21 @@ document.querySelectorAll('.pseg button').forEach(b=>b.addEventListener('click',
   document.getElementById('pfr').contentWindow.postMessage({flow:b.dataset.f},'*');
 }));
 const nav=document.getElementById('nav'), hero=document.getElementById('top');
+/* hamburger menu */
+(function(){const inn=nav.querySelector('.in'); if(!inn||inn.querySelector('.hb'))return;
+  const hb=document.createElement('button'); hb.className='hb'; hb.type='button'; hb.setAttribute('aria-label','Open menu'); hb.setAttribute('aria-expanded','false'); hb.innerHTML='<span></span>';
+  const m=document.createElement('div'); m.className='mnav'; m.id='mnav'; hb.setAttribute('aria-controls','mnav');
+  inn.querySelectorAll('.lk a').forEach(a=>{const c=a.cloneNode(true); m.appendChild(c);});
+  const nb=inn.querySelector('.nb'); if(nb){const c=nb.cloneNode(true); c.className='cta'; m.appendChild(c);}
+  inn.appendChild(hb); inn.appendChild(m);
+  const set=o=>{nav.classList.toggle('open',o); hb.setAttribute('aria-expanded',o); hb.setAttribute('aria-label',o?'Close menu':'Open menu');};
+  hb.addEventListener('click',e=>{e.stopPropagation(); set(!nav.classList.contains('open'));});
+  m.addEventListener('click',e=>{if(e.target.closest('a')) set(false);});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target)) set(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') set(false);});
+  addEventListener('scroll',()=>{if(nav.classList.contains('open')&&Math.abs(scrollY-(nav._y??scrollY))>40) set(false);},{passive:true});
+  hb.addEventListener('click',()=>{nav._y=scrollY;});
+})();
 new IntersectionObserver(([e])=>nav.classList.toggle('solid',!e.isIntersecting),{rootMargin:'-64px 0px 0px 0px'}).observe(hero);
 
 /* pan + zoom */
