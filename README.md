@@ -9,9 +9,10 @@ Hold up lets a group organiser pay for their own seats and hold the rest with a 
 | Version | File | URL path | Notes |
 |---|---|---|---|
 | **v2** (live) | `v2.html`, also served as `index.html` | `/` and `/v2` | Original case-study writing with the current design, prototype, videos and mockups |
+| v3 | `v3.html` | `/v3` | The uploaded standalone site (Figtree design) with its own prototype built in; ticket swipe fix applied |
 | v1 | `v1.html` | `/v1` | Research-heavy version: stakeholders, interviews, secondary research, competitors, metrics |
 
-Each version also has its own branch: `v1` (the last commit where v1 was the live page) and `v2`.
+Each version also has its own branch: `v1` (the last commit where v1 was the live page), `v2` and `v3`.
 
 ## Shared files
 
