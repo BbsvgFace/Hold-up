@@ -1056,6 +1056,10 @@ nav .lg,nav .lk a,nav .nb{white-space:nowrap}
 #end .w{margin-top:clamp(8px,2vw,24px)}
 #end .endnav{margin-top:0}
 #current .board{min-height:0}
+.v2time{max-width:620px;margin:clamp(28px,3vw,40px) auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:0 8px 24px rgba(14,16,20,.06);text-align:left}
+.v2time .lab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F84464;margin-bottom:8px}
+.v2time p{font-size:15px;line-height:1.6;color:var(--body);margin:0}
+.v2time b{color:#0E1014;font-weight:600}
 </style>
 </head>
 <body>
@@ -1161,6 +1165,10 @@ nav .lg,nav .lk a,nav .nb{white-space:nowrap}
   <div class="pframe">
     <div class="ph"><span class="kb l" style="top:132px;height:30px"></span><span class="kb l" style="top:188px;height:58px"></span><span class="kb l" style="top:258px;height:58px"></span><span class="kb r" style="top:212px;height:86px"></span><div class="bz"><iframe id="pfr" src="prototype.html" title="Interactive prototype of Hold up"></iframe></div></div>
     <div class="pseg" role="tablist" aria-label="Whose view"><button class="on" data-f="org" role="tab" aria-selected="true">Organiser</button><button data-f="fr" role="tab" aria-selected="false">Friend</button></div>
+  </div>
+  <div class="v2time rv">
+    <span class="lab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time to complete the reservation</span>
+    <p>In this demo, the organiser books at <b>10:05 AM on Thu, 19 Nov</b> for the <b>1:00 PM show on Fri, 20 Nov</b>. Friends have until <b>3:05 PM on Thu, 19 Nov</b> to pay for their held seats, which is 5 hours. A hold lasts up to 5 hours and always ends at least 2 hours before the show.</p>
   </div>
 </div></section>
 
