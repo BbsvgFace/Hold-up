@@ -2,7 +2,7 @@
 
 A product design case study by Bhargav Ram.
 
-Hold up lets a group organiser pay for their own seats and hold the rest with a small ₹80 deposit, so friends can pay their own share from a link before the hold ends.
+Hold up lets a group organiser pay for their own seats and hold the rest by paying only each seat's convenience fee, so friends pay just the ticket price from a link before the hold ends.
 
 ## Versions
 
