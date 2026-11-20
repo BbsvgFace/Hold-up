@@ -1422,7 +1422,7 @@ function renderFnb(){
     w.appendChild(d);
   });
   const cnt=Object.values(state.fnb).reduce((a,b)=&gt;a+b,0), tot=Object.entries(state.fnb).reduce((s,[k,q])=&gt;s+FNB.find(f=&gt;f.id===k).p*q,0);
-  $(&quot;#fnbfoot&quot;).classList.add(&quot;on&quot;); $(&quot;#fnb-sub&quot;).textContent=cnt?`${cnt} item${cnt&gt;1?&quot;s&quot;:&quot;&quot;} added`:&quot;No snacks added&quot;; $(&quot;#fnb-total&quot;).textContent=cnt?inr(tot):&quot;Optional&quot;; $(&quot;#fnb-cta&quot;).textContent=cnt?&quot;Continue&quot;:&quot;Skip snacks&quot;;
+  $(&quot;#fnbfoot&quot;).classList.add(&quot;on&quot;); $(&quot;#fnb-sub&quot;).textContent=cnt?`${cnt} item${cnt&gt;1?&quot;s&quot;:&quot;&quot;} added`:&quot;No snacks added&quot;; $(&quot;#fnb-total&quot;).textContent=cnt?inr(tot):&quot;Optional&quot;; $(&quot;#fnb-cta&quot;).textContent=&quot;Continue&quot;;
 }
 function moveTabLine(){const on=$(&quot;.tab.on&quot;),l=$(&quot;#tabline&quot;);l.style.left=on.offsetLeft+&quot;px&quot;;l.style.width=on.offsetWidth+&quot;px&quot;;}
 $$(&quot;.tab&quot;).forEach(t=&gt;t.onclick=()=&gt;{$$(&quot;.tab&quot;).forEach(x=&gt;x.classList.remove(&quot;on&quot;));t.classList.add(&quot;on&quot;);fnbTab=t.dataset.t;moveTabLine();renderFnb();});
