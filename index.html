@@ -886,6 +886,12 @@ nav .lk a:hover{background:none;color:#fff;box-shadow:none}
 nav.solid .lk a:hover{background:none;color:var(--ink);box-shadow:none}
 nav .nb{transition:background .2s,border-color .2s,box-shadow .2s,color .2s}
 nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:#fff;box-shadow:0 0 0 4px rgba(248,68,100,.16),0 8px 22px rgba(248,68,100,.5)}
+/* reading progress bar, right edge */
+.rprog{position:fixed;top:0;right:0;width:4px;height:100vh;height:100dvh;background:rgba(248,68,100,.12);z-index:200;pointer-events:none;opacity:0;transition:opacity .3s}
+.rprog.on{opacity:1}
+.rprog i{display:block;width:100%;height:100%;background:#F84464;transform-origin:top;transform:scaleY(0);box-shadow:0 0 10px rgba(248,68,100,.55);border-radius:0 0 4px 4px}
+@media(max-width:600px){.rprog{width:3px}}
+@media print{.rprog{display:none}}
 </style>
 </head>
 <body>
@@ -1415,6 +1421,11 @@ nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:
 
 <script>
 document.documentElement.classList.add('js');
+/* reading progress */
+(function(){const t=document.createElement('div');t.className='rprog';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i>';document.body.appendChild(t);
+  const f=t.firstChild;let q=false;
+  const u=()=>{q=false;const h=document.documentElement.scrollHeight-innerHeight;const k=h>0?Math.min(1,Math.max(0,scrollY/h)):0;f.style.transform='scaleY('+k+')';t.classList.toggle('on',scrollY>40);};
+  addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';ro.observe(el);});
 document.querySelectorAll('.pseg button').forEach(b=>b.addEventListener('click',()=>{
