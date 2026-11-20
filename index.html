@@ -924,6 +924,22 @@ nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:
 @keyframes euspark{0%{opacity:0;stroke-dasharray:0 40}30%{opacity:1}100%{opacity:0;stroke-dasharray:16 40;stroke-dashoffset:-14}}
 @media(max-width:520px){.chainwrap{flex-direction:column;gap:6px}.chainwrap:hover .cw-l,.eureka.broken .cw-l{transform:translateY(-4px) rotate(-3deg)}.chainwrap:hover .cw-r,.eureka.broken .cw-r{transform:translateY(4px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.chain .cl,.chain .cr,.cw-l,.cw-r{transition:none}.chain .sp line{animation:none!important}}
+/* revenue bar: fill on scroll + hover focus */
+.js .rev .bar{clip-path:inset(0 100% 0 0 round 14px);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1) .15s}
+.js .rev.in .bar{clip-path:inset(0 0 0 0 round 14px)}
+.rev .bar div{cursor:default;transition:opacity .25s,filter .25s}
+.rev .legend>div{border-radius:12px;padding:6px 4px;transition:opacity .25s,background .25s}
+.rev .bar:hover div,.rev:has(.legend>div:hover) .bar div{opacity:.35}
+.rev .bar div:hover{opacity:1!important;filter:brightness(1.08)}
+.rev:has(.bar:hover) .legend>div,.rev .legend:hover>div{opacity:.4}
+.rev .legend>div:hover{opacity:1;background:#fff}
+.rev:has(.bar div:nth-child(1):hover) .legend>div:nth-child(1),.rev:has(.bar div:nth-child(2):hover) .legend>div:nth-child(2),.rev:has(.bar div:nth-child(3):hover) .legend>div:nth-child(3){opacity:1;background:#fff}
+.rev:has(.legend>div:nth-child(1):hover) .bar div:nth-child(1),.rev:has(.legend>div:nth-child(2):hover) .bar div:nth-child(2),.rev:has(.legend>div:nth-child(3):hover) .bar div:nth-child(3){opacity:1}
+@media(hover:none){.rev .bar div,.rev .legend>div{opacity:1!important;background:none!important}}
+@media(prefers-reduced-motion:reduce){.js .rev .bar{clip-path:none;transition:none}}
+/* chips: gentle lift */
+#bms .chip{transition:transform .2s,box-shadow .2s,border-color .2s}
+#bms .chip:hover{transform:translateY(-2px);border-color:#F8446455;box-shadow:0 6px 16px rgba(248,68,100,.14)}
 </style>
 </head>
 <body>
