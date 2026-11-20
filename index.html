@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hold up · Group booking for BookMyShow · Case study</title>
-<meta name="description" content="A case study: letting a group hold seats with a small deposit, so one person no longer pays for everyone.">
+<title>Hold up · Holding seats for friends who haven't paid yet · BookMyShow concept</title>
+<meta name="description" content="Hold up is a BookMyShow booking flow that lets you reserve seats for friends before they've paid their share, without having to pay for the entire group upfront.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wght@-10..0,300..700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -963,364 +963,225 @@ nav .lg,nav .lk a,nav .nb{white-space:nowrap}
 .hyp2 .post p{margin:0}
 @media(max-width:720px){.hyp2 .hh{display:none}.hyp2 .r{grid-template-columns:1fr;gap:10px}.hyp2 .pre::before{content:"Prior assumption";display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body);margin-bottom:4px}.hyp2 .post::before{content:"After the interviews";display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body)}}
 .hyp2 .post .vd{align-self:flex-start!important;margin:0!important;justify-self:auto}
+
+/* ===== v2: content from the original case study, current design ===== */
+.v2open .v2h1{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:300;letter-spacing:-.025em;font-size:clamp(34px,5vw,64px);line-height:1.08;color:#0E1014;margin:14px auto 0;text-wrap:balance}
+.v2open .v2lede{font-size:clamp(17px,1.7vw,20px);line-height:1.6;color:var(--body);max-width:44ch;margin:20px auto 0}
+.v2open .v2meta{grid-template-columns:repeat(4,1fr);text-align:left;max-width:1000px;margin:clamp(40px,5vw,64px) auto 0}
+@media(max-width:760px){.v2open .v2meta{grid-template-columns:1fr 1fr}}
+.v2scroll{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(32px,4vw,48px);font-size:13.5px;color:var(--body);transition:color .2s}
+.v2scroll:hover{color:#F84464}
+.v2scroll svg{animation:v2bob 1.8s ease-in-out infinite}
+@keyframes v2bob{50%{transform:translateY(3px)}}
+
+.sec .w>.v2intro,.sec .w>.v2body,.sec .w>.v2close{max-width:62ch;margin-left:auto;margin-right:auto;text-align:center;font-size:clamp(16px,1.5vw,18px);line-height:1.65;color:var(--body)}
+.sec .w>.v2intro{margin-top:16px}
+.v2body{margin-top:18px}.v2body p+p{margin-top:12px}
+.v2close{margin-top:clamp(28px,3vw,40px)!important;color:#0E1014!important}
+
+.v2quote{max-width:30ch;margin:clamp(44px,5vw,64px) auto 0;text-align:center;font-family:"Google Sans Flex","Inter",sans-serif;font-weight:300;font-size:clamp(24px,3vw,36px);line-height:1.3;color:#0E1014;font-variation-settings:"slnt" -10;text-wrap:balance}
+.v2quote .amt{color:#F84464}
+.v2quote cite{display:block;margin-top:16px;font-size:14.5px;color:var(--body);font-style:normal;font-family:var(--F)}
+
+.v2cards{display:grid;gap:18px;margin-top:clamp(32px,4vw,48px)}
+.v2cards.c4{grid-template-columns:repeat(4,1fr)}
+.v2cards.c3{grid-template-columns:repeat(3,1fr)}
+.v2cards.c2{grid-template-columns:repeat(2,1fr)}
+.v2c{background:#fff;border-radius:20px;padding:26px 24px 28px;box-shadow:0 1px 2px rgba(14,16,20,.04),0 10px 30px rgba(14,16,20,.06);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.sec:not(.alt) .v2c{border:1px solid var(--line);box-shadow:0 1px 2px rgba(14,16,20,.03)}
+.v2c:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,16,20,.1)}
+.v2c i{display:block;font-style:normal;font-family:"Google Sans Flex","Inter",sans-serif;font-size:13px;font-weight:500;color:#F84464;margin-bottom:14px;letter-spacing:.04em}
+.v2c b{display:block;font-family:"Google Sans Flex","Inter",sans-serif;font-weight:500;font-size:17px;line-height:1.35;color:#0E1014;margin-bottom:8px}
+.v2c p{font-size:14.5px;line-height:1.6;color:var(--body);margin:0}
+.v2c .to{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;line-height:1.55;color:#0E1014}
+.v2c .to span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F84464;margin-bottom:4px}
+@media(max-width:980px){.v2cards.c4{grid-template-columns:1fr 1fr}.v2cards.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.v2cards.c4,.v2cards.c3,.v2cards.c2{grid-template-columns:1fr}}
+@media(hover:none){.v2c:hover{transform:none}}
+
+.v2opp{margin:clamp(40px,5vw,60px) auto 0;max-width:760px;text-align:center;background:#F84464;color:#fff;border-radius:24px;padding:clamp(28px,4vw,44px) clamp(22px,4vw,48px);box-shadow:0 18px 44px rgba(248,68,100,.28)}
+.v2opp span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.v2opp p{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:300;font-size:clamp(22px,2.6vw,32px);line-height:1.3;margin:0}
+
+.v2steps{list-style:none;max-width:760px;margin:clamp(32px,4vw,48px) auto 0;padding:0}
+.v2steps li{display:flex;gap:18px;align-items:baseline;padding:18px 4px;border-top:1px solid var(--line);font-size:clamp(16px,1.5vw,18px);line-height:1.55;color:#0E1014}
+.v2steps li:last-child{border-bottom:1px solid var(--line)}
+.v2steps li i{flex:none;width:28px;font-style:normal;font-family:"Google Sans Flex","Inter",sans-serif;font-size:14px;font-weight:500;color:#F84464}
+
+#proto .v2intro{margin-bottom:clamp(28px,3vw,40px)}
+#proto .pframe{margin-top:0}
+
+.v2flow{display:flex;flex-direction:column;gap:clamp(48px,6vw,88px);margin-top:clamp(40px,5vw,64px)}
+.v2flow .fr{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;max-width:980px;margin:0 auto;width:100%}
+.v2flow .fr:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,260px)}
+.v2flow .fr:nth-child(even) figure{order:2}
+.v2flow figure{margin:0}
+.v2flow video{width:100%;max-width:260px;display:block;margin:0 auto;border-radius:10% / 4.66%;filter:drop-shadow(0 16px 32px rgba(14,16,20,.18))}
+.v2flow .st{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F84464;margin-bottom:10px}
+.v2flow h3{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:300;font-size:clamp(22px,2.4vw,30px);line-height:1.25;letter-spacing:-.015em;color:#0E1014;margin:0 0 12px}
+.v2flow p{font-size:15.5px;line-height:1.65;color:var(--body);margin:0}
+.v2flow ul{list-style:none;margin:14px 0 0;padding:0}
+.v2flow ul li{position:relative;padding:8px 0 8px 22px;border-top:1px solid var(--line);font-size:15px;color:#0E1014}
+.v2flow ul li:last-child{border-bottom:1px solid var(--line)}
+.v2flow ul li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:#F84464}
+.v2flow ul.sw li{padding-left:28px}
+.v2flow ul.sw li::before{display:none}
+.v2flow ul.sw li i{position:absolute;left:2px;top:11px;width:14px;height:14px;border-radius:3px;border:1px solid transparent}
+@media(max-width:760px){.v2flow .fr,.v2flow .fr:nth-child(even){grid-template-columns:1fr;gap:24px}.v2flow .fr:nth-child(even) figure{order:0}.v2flow video{max-width:220px}}
+
+.v2ba{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:clamp(32px,4vw,48px) auto 0}
+.v2ba .col{border-radius:22px;padding:clamp(24px,3vw,34px)}
+.v2ba .before{background:#F4F6F9}
+.v2ba .after{background:#fff;border:1px solid var(--line);box-shadow:0 14px 36px rgba(14,16,20,.07)}
+.v2ba h3{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:500;font-size:19px;color:#0E1014;margin:0 0 14px}
+.v2ba ul{list-style:none;margin:0;padding:0}
+.v2ba li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5;color:#0E1014}
+.v2ba li i{flex:none;width:18px;font-style:normal;font-weight:600}
+.v2ba .before li i{color:#9AA0AE}
+.v2ba .before li{color:var(--body)}
+.v2ba .after li i{color:#F84464}
+@media(max-width:700px){.v2ba{grid-template-columns:1fr}}
+
+.endlite .v2say{font-size:clamp(16px,1.6vw,19px);color:var(--body);margin-top:12px}
+.v2foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;text-align:left;max-width:900px;margin:clamp(48px,6vw,72px) auto 0;padding-top:28px;border-top:1px solid rgba(14,16,20,.1)}
+.v2foot .me b{display:block;font-family:"Google Sans Flex","Inter",sans-serif;font-weight:500;font-size:17px;color:#0E1014}
+.v2foot .me span{display:block;margin-top:6px;font-size:14px;line-height:1.55;color:var(--body);max-width:32ch}
+.v2foot .lnk{display:flex;flex-direction:column;gap:7px;font-size:14px}
+.v2foot .lnk span{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body);margin-bottom:4px}
+.v2foot .lnk a{color:#0E1014;transition:color .15s}
+.v2foot .lnk a:hover{color:#F84464}
+@media(max-width:700px){.v2foot{grid-template-columns:1fr 1fr}.v2foot .me{grid-column:1 / -1}}
+#end.endlite{padding-bottom:0}
+#end.endlite{padding-bottom:clamp(56px,7vw,96px)}
+#end .w{margin-top:clamp(8px,2vw,24px)}
+#end .endnav{margin-top:0}
+#current .board{min-height:0}
 </style>
 </head>
 <body>
 <nav id="nav"><div class="in">
   <a class="lg" href="#top">Hold up <span class="by">by Bhargav Ram</span></a>
   <div class="lk">
-    <a href="#bms">BookMyShow</a>
-    <a href="#people">People</a>
-    <a href="#interviews">Research</a>
-    <a href="#holdup">Hold up</a>
-    <a href="#flows">Flows</a>
-    <a href="#metrics">Success metrics</a>
+    <a href="#problem">Problem</a>
+    <a href="#gap">Gap</a>
+    <a href="#solution">Solution</a>
+    <a href="#proto">Prototype</a>
+    <a href="#tradeoffs">Trade-offs</a>
   </div>
-  <a class="nb" href="#holdup">Try the prototype</a>
+  <a class="nb" href="#proto">Try the prototype</a>
 </div></nav>
 
-<!-- HERO: Rohan's quote -->
 <header class="hero banner" id="top">
-  <img class="hbg" src="img/hero-pending.jpg" alt="Hold up on BookMyShow: a shared ticket showing payment pending for seat K12, with a countdown and Ask to pay and Pay for them buttons">
-  <h1 class="sr-only">Hold up: group booking for BookMyShow, a case study</h1>
-  <div class="hcta"><a class="pill lt" href="#holdup">Directly to the solution
+  <img class="hbg" src="img/hero-pending.jpg" alt="BookMyShow ticket screen showing a held seat with payment pending, a countdown, and Ask to pay and Pay for them buttons">
+  <h1 class="sr-only">Holding seats for friends who haven't paid yet</h1>
+  <div class="hcta"><a class="pill lt" href="#proto">Try the prototype
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
 </header>
 
-<section class="sec opener"><div class="w">
-  <span class="eyebrow kick">It started with one complaint</span>
-  <p class="lede-q">“Every time our group plans a movie, one person ends up paying <span class="amt">₹2,500–₹3,000</span> upfront just so we don't lose seats.”</p>
-  <span class="lede-cite">Rohan, 21 · complaint submitted to BookMyShow</span>
+<section class="sec opener v2open"><div class="w">
+  <span class="eyebrow kick">Hold up · A BookMyShow concept</span>
+  <p class="v2h1" aria-hidden="true">Holding seats for friends<br>who haven't paid yet.</p>
+  <p class="v2lede">Hold up is a BookMyShow booking flow that lets you reserve seats for friends before they've paid their share, without having to pay for the entire group upfront.</p>
+  <dl class="meta2 v2meta">
+    <div><dt>Product</dt><dd>BookMyShow (concept)</dd></div>
+    <div><dt>Role</dt><dd>Product Designer, end-to-end</dd></div>
+    <div><dt>Scope</dt><dd>Booking flow, seat selection, payment states and edge cases</dd></div>
+    <div><dt>Output</dt><dd>Interactive prototype</dd></div>
+  </dl>
+  <a class="v2scroll" href="#problem">Scroll to discover
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </div></section>
 
-<section class="sec" style="padding:0"><div class="w">
-  <div class="intro3 solo">
-    <div class="brief">
-      <p class="byline"><b>Bhargav Ram</b><span>M.Des, 2nd year</span></p>
-    </div>
+<section class="sec" id="problem"><div class="w">
+  <span class="eyebrow kick">The problem</span>
+  <h2>Booking movie tickets for a group means one person pays for everyone.</h2>
+  <div class="v2body">
+    <p>When a group plans to watch a movie, not everyone is ready to confirm or pay at the same time.</p>
+    <p>One person usually ends up booking all the tickets to make sure the group gets seats together. This means paying upfront, collecting money later and following up with friends who haven't paid.</p>
   </div>
+  <blockquote class="v2quote rv">“Every time our group plans a movie, one person ends up paying <span class="amt">₹2,500–₹3,000</span> upfront just so we don't lose seats while waiting for everyone to confirm.”<cite>Rohan, 21 · complaint submitted to BookMyShow</cite></blockquote>
 </div></section>
 
-<!-- 01 BMS -->
-<section class="sec" id="bms"><div class="w">
-  <span class="eyebrow kick">What is BookMyShow, <b>really</b>?</span>
-  <h2>Most people in India book movies on BookMyShow, and it earns mainly from the fee on each ticket.</h2>
-  <div class="rev rv">
-    <div class="bar"><div style="width:57%;background:#DC354B">Movie ticketing · ₹801.6 Cr</div><div style="width:32%;background:#0E1014">Live events · ₹454.7 Cr</div><div style="width:11%;background:#A3A9B7">Other</div></div>
-    <div class="legend"><div><b>57% from movie tickets</b>Mostly the <strong>convenience fee</strong>, shared with cinemas</div><div><b>32% from live events</b>Concerts, sport, comedy</div><div><b>11% other</b>Ads, F&amp;B, streaming</div></div>
-  </div>
-  <div class="chips rv">
-    <span class="chip"><b>~75–78%</b> of online movie ticketing</span>
-    <span class="chip"><b>₹46 + GST</b> fee on a ₹280 seat · 16.4%</span>
-    <span class="chip"><b>~44–50%</b> of the fee goes to the cinema</span>
-    <span class="chip"><b>₹1,831 Cr</b> revenue in FY25</span>
-  </div>
-  <p class="src">Sources: FY24 revenue split from <a href="https://entrackr.com/fintrackr/bookmyshow-profit-nears-rs-110-cr-in-fy24-event-biz-bleeds-8326504" target="_blank" rel="noopener">Entrackr</a> and <a href="https://indianstartupnews.com/news/bookmyshow-profit-rises-27-percent-to-rs-109-crore-in-fy24-revenue-reaches-rs-1397-crore-8430698" target="_blank" rel="noopener">Indian Startup News</a>; FY25 revenue from <a href="https://www.exchange4media.com/marketing-news/fy25-bookmyshow-boosts-ad-spend-by-21-151065.html" target="_blank" rel="noopener">exchange4media</a>; market share from <a href="https://www.outlookbusiness.com/news/zomatos-acquisition-of-paytms-entertainment-and-ticketing-business-disrupts-kkrs-bookmyshow-strategy" target="_blank" rel="noopener">Outlook Business</a>; ₹46 fee from my own in-app check at PVR, 19 Nov 2026.</p>
-  <h3 class="subh">3 rules of thumb I had for myself</h3>
-  <div class="mantras">
-    <div class="pnl rv"><h4>Can I bring more growth to BookMyShow?</h4></div>
-    <div class="pnl rv"><h4>Can I prevent scalping, or make it harder?</h4></div>
-    <div class="pnl rv"><h4>Can I satisfy users without making them carry extra burden?</h4></div>
-  </div>
-</div></section>
-
-<!-- 03 STAKEHOLDERS -->
-<section class="sec alt" id="people"><div class="w">
-  <span class="eyebrow kick">Stakeholder mapping</span>
-  <h2>Who is involved in this problem?</h2>
-  <div class="pz map rv" data-w="1917" data-h="1880" id="pzmap"><div class="pz-stage"><svg role="img" aria-label="Stakeholder ring chart: primary, secondary and tertiary stakeholders around the group booking, with wants and pains notes" width="1917" height="1880" viewBox="0 0 1917 1880" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1917" height="1880" fill="white"/>
-<circle cx="196.843" cy="949.706" r="144.261" fill="#FFF7C2" stroke="black" stroke-width="1.1634"/>
-<rect x="364.706" y="931.219" width="125.647" height="32.5752" rx="16.2876" fill="#BB5555"/>
-<text fill="#FFC9C9" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.6144" font-weight="bold" letter-spacing="-0.011em"><tspan x="392.486" y="951.988">Primary</tspan></text>
-<rect x="1014.13" y="934" width="161.712" height="32.5752" rx="16.2876" fill="#678457"/>
-<text fill="#A4EDB0" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.6144" font-weight="bold" letter-spacing="-0.011em"><tspan x="1046.59" y="954.769">Secondary</tspan></text>
-<rect x="1551.62" y="934" width="129.137" height="32.5752" rx="16.2876" fill="#4C61A6"/>
-<text fill="#C6D6FF" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.6144" font-weight="bold" letter-spacing="-0.011em"><tspan x="1580.85" y="957.096">Tertiary</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.6144" font-weight="bold" letter-spacing="-0.011em"><tspan x="135.466" y="954.769">Stake holders</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" letter-spacing="-0.011em"><tspan x="300.821" y="1101.21">Organizer / The </tspan><tspan x="334.774" y="1122.21">Lead</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" letter-spacing="-0.011em"><tspan x="346.074" y="692.943">Friends and the </tspan><tspan x="358.947" y="713.943">passengers</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10.4706" letter-spacing="-0.011em"><tspan x="401.885" y="637.939">Family</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10.4706" letter-spacing="-0.011em"><tspan x="454.63" y="641.429">Co-workers</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10.4706" letter-spacing="-0.011em"><tspan x="487.821" y="665.921">Friend group</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10.4706" letter-spacing="-0.011em"><tspan x="488.156" y="690.476">Couples</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10.4706" letter-spacing="-0.011em"><tspan x="494.094" y="713.151">Group/clubs</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="10.4706" letter-spacing="-0.011em"><tspan x="560.274" y="688.288">Double dates</tspan></text>
-<circle cx="958.288" cy="950.288" r="903.961" stroke="#A3A3A3" stroke-width="4.6536"/>
-<rect x="264.71" y="1132.13" width="172.183" height="138.968" fill="#FFFBDD"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="277.712" y="1158.55">Wants</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="324.044" y="1158.55">Good seats&#10;</tspan><tspan x="324.044" y="1168.55">Not to be out of pocket for </tspan><tspan x="324.044" y="1178.55">others; get paid back fast.&#10;</tspan><tspan x="324.044" y="1188.55">Fun with his/her friends</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="324.044" y="1210.52">Doesn&#x2019;t want to pay for all tix&#10;</tspan><tspan x="324.044" y="1220.52">Is frustrated by how long his </tspan><tspan x="324.044" y="1230.52">friends take to decide&#10;</tspan><tspan x="324.044" y="1240.52">Sudden change in plans&#10;</tspan><tspan x="324.044" y="1250.52">Hates holding seats while not </tspan><tspan x="324.044" y="1260.52">knowing who&#x2019;s actually coming</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="279.192" y="1196.97">Pains</tspan></text>
-<path d="M265.075 1132.4L278.486 1132.4L265.075 1144.49L265.075 1132.4Z" fill="#F6F1CD"/>
-<path d="M278.045 1144.61L264.901 1144.61L278.045 1132.56L278.045 1144.61Z" fill="#D9CFA5"/>
-<rect x="565.718" y="1050.64" width="172.183" height="97.5469" fill="#FFFBDD"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="578.719" y="1077.06">Wants</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="625.051" y="1077.06">Tix&#10;</tspan><tspan x="625.051" y="1087.06">Fun with his/her friends</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="625.051" y="1118.08">Lack of payment method </tspan><tspan x="625.051" y="1128.08">required for independent </tspan><tspan x="625.051" y="1138.08">digital feature.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="579.871" y="1104.52">Pains</tspan></text>
-<path d="M566.082 1050.91L579.493 1050.91L566.082 1063.01L566.082 1050.91Z" fill="#F6F1CD"/>
-<path d="M579.053 1063.12L565.909 1063.12L579.052 1051.08L579.053 1063.12Z" fill="#D9CFA5"/>
-<rect x="565.535" y="846.438" width="172.183" height="112.958" fill="#FFFBDD"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="578.536" y="872.861">Wants</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="624.868" y="872.861">If parent (wants fun for their ward&#10;</tspan><tspan x="624.868" y="882.861">Want&#x2019;s to maintain good relation </tspan><tspan x="624.868" y="892.861">with friend through favor&#10;</tspan><tspan x="624.868" y="902.861">A way to secure money back </tspan><tspan x="624.868" y="912.861">incase of failure</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="624.868" y="944.575">Sudden plan changes</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="578.476" y="931.024">Pains</tspan></text>
-<path d="M565.9 846.711L579.31 846.711L565.9 858.802L565.9 846.711Z" fill="#F6F1CD"/>
-<path d="M578.87 858.921L565.726 858.922L578.87 846.872L578.87 858.921Z" fill="#D9CFA5"/>
-<rect x="313.15" y="726.822" width="172.183" height="118.122" fill="#FFFBDD"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="326.152" y="753.244">Wants</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="372.484" y="753.244">Good seats&#10;</tspan><tspan x="372.484" y="763.244">Pay their share easily, on their </tspan><tspan x="372.484" y="773.244">own time&#10;</tspan><tspan x="372.484" y="783.244">Fun with his/her friends&#10;</tspan><tspan x="372.484" y="793.244">Don&#x2019;t want to install anything.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="372.63" y="813.741">Awkward reminders&#10;</tspan><tspan x="372.63" y="823.741">if their plans suddenly change, </tspan><tspan x="372.63" y="833.741">they lose money</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="327.632" y="805.597">Pains</tspan></text>
-<path d="M313.515 727.095L326.926 727.095L313.515 739.186L313.515 727.095Z" fill="#F6F1CD"/>
-<path d="M326.485 739.305L313.342 739.306L326.485 727.256L326.485 739.305Z" fill="#D9CFA5"/>
-<rect x="509.22" y="402.708" width="172.183" height="128.329" fill="#FFFBDD"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="522.222" y="429.13">Wants</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="568.553" y="429.13">Full house&#10;</tspan><tspan x="568.553" y="439.13">Fast selling&#10;</tspan><tspan x="568.553" y="449.13">No refunds or complaints </tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="568.553" y="481.096">Seats on Hold&#10;</tspan><tspan x="568.553" y="491.096">Empty seats during screening </tspan><tspan x="568.553" y="501.096">due to scalping behavior&#10;</tspan><tspan x="568.553" y="511.096">Held seats released too late to </tspan><tspan x="568.553" y="521.096">resell.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="523.363" y="467.546">Pains</tspan></text>
-<path d="M509.585 402.981L522.995 402.981L509.585 415.072L509.585 402.981Z" fill="#F6F1CD"/>
-<path d="M522.555 415.191L509.411 415.192L522.555 403.142L522.555 415.191Z" fill="#D9CFA5"/>
-<rect x="1104.51" y="604.659" width="172.183" height="121.248" fill="#FFFBDD"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="1117.51" y="631.081">Wants</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="1163.84" y="631.081">As less returns /refunds as </tspan><tspan x="1163.84" y="641.081">possible&#10;</tspan><tspan x="1163.84" y="651.081">Good user movie going </tspan><tspan x="1163.84" y="661.081">experience</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="300" letter-spacing="-0.011em"><tspan x="1163.84" y="683.047">Last minute cancellations&#10;</tspan><tspan x="1163.84" y="693.047">Overflowing feedback and </tspan><tspan x="1163.84" y="703.047">reviews.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="6.98039" font-weight="bold" letter-spacing="-0.011em"><tspan x="1118.99" y="669.497">Pains</tspan></text>
-<path d="M1104.87 604.932L1118.28 604.932L1104.87 617.023L1104.87 604.932Z" fill="#F6F1CD"/>
-<path d="M1117.84 617.142L1104.7 617.142L1117.84 605.093L1117.84 617.142Z" fill="#D9CFA5"/>
-<circle cx="446.392" cy="950.288" r="393.811" stroke="black" stroke-width="1.1634"/>
-<path d="M728.517 274.935C1101.83 274.935 1404.45 577.301 1404.45 950.288C1404.45 1323.27 1101.83 1625.64 728.517 1625.64C355.208 1625.64 52.582 1323.27 52.582 950.288C52.5822 577.301 355.208 274.935 728.517 274.935Z" stroke="black" stroke-width="1.1634"/>
-<path d="M416.934 681.438L417.516 681.444L417.856 644.244L417.275 644.239L416.693 644.233L416.353 681.433L416.934 681.438ZM417.69 643.831C417.465 643.602 417.096 643.599 416.867 643.824L413.131 647.492C412.902 647.717 412.899 648.085 413.124 648.314C413.349 648.543 413.717 648.547 413.947 648.322L417.267 645.061L420.527 648.382C420.753 648.611 421.121 648.614 421.35 648.389C421.579 648.164 421.583 647.796 421.358 647.567L417.69 643.831Z" fill="black"/>
-<path d="M431.645 679.908L432.14 680.213L453.077 646.293L452.582 645.987L452.087 645.682L431.15 679.602L431.645 679.908ZM453.148 645.853C453.074 645.54 452.76 645.347 452.448 645.421L447.353 646.627C447.041 646.701 446.847 647.014 446.921 647.327C446.995 647.639 447.309 647.833 447.621 647.759L452.15 646.687L453.221 651.216C453.295 651.528 453.609 651.722 453.921 651.648C454.234 651.574 454.428 651.26 454.354 650.948L453.148 645.853Z" fill="black"/>
-<path d="M450.508 684.336L450.854 684.804L479.89 663.306L479.544 662.839L479.198 662.371L450.161 683.869L450.508 684.336ZM480.119 662.924C480.167 662.607 479.948 662.311 479.63 662.263L474.452 661.491C474.134 661.443 473.838 661.663 473.791 661.98C473.743 662.298 473.962 662.594 474.28 662.641L478.883 663.328L478.196 667.931C478.149 668.248 478.368 668.544 478.686 668.592C479.003 668.639 479.299 668.42 479.347 668.102L480.119 662.924Z" fill="black"/>
-<path d="M450.508 690.303L450.544 690.884L485.37 688.696L485.333 688.115L485.297 687.535L450.471 689.722L450.508 690.303ZM485.77 688.5C485.982 688.259 485.959 687.891 485.718 687.679L481.791 684.216C481.55 684.004 481.183 684.027 480.97 684.268C480.758 684.509 480.781 684.876 481.022 685.089L484.512 688.167L481.435 691.657C481.222 691.898 481.245 692.266 481.486 692.478C481.727 692.691 482.095 692.668 482.307 692.427L485.77 688.5Z" fill="black"/>
-<path d="M531.618 688.115L531.659 688.695L550.163 687.393L550.122 686.813L550.081 686.232L531.578 687.535L531.618 688.115ZM550.561 687.194C550.772 686.952 550.746 686.584 550.503 686.374L546.55 682.941C546.308 682.73 545.941 682.756 545.73 682.998C545.519 683.241 545.545 683.608 545.788 683.819L549.301 686.87L546.25 690.384C546.039 690.627 546.065 690.994 546.307 691.205C546.55 691.415 546.917 691.389 547.128 691.147L550.561 687.194Z" fill="black"/>
-<path d="M444.615 699.197L444.48 699.763L487.866 710.053L488 709.487L488.134 708.921L444.749 698.631L444.615 699.197ZM488.305 709.982C488.579 709.814 488.664 709.455 488.495 709.182L485.747 704.725C485.579 704.452 485.221 704.367 484.947 704.536C484.674 704.704 484.589 705.063 484.757 705.336L487.2 709.297L483.238 711.74C482.965 711.908 482.88 712.267 483.049 712.54C483.217 712.813 483.575 712.898 483.849 712.73L488.305 709.982Z" fill="black"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" letter-spacing="-0.011em"><tspan x="585.608" y="350.92">Cinemas and Multiplex chains</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="560.791" y="371.064">Their seats are the ones on hold. They want </tspan><tspan x="623.767" y="385.064">them sold, not stuck.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="846.246" y="648.103">BMS teams: finance, fraud &#38; risk, </tspan><tspan x="857.766" y="665.103">support, cinema partnerships</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="840.255" y="683.247">Run the feature, absorb its costs, clean up </tspan><tspan x="926.55" y="697.247">its failures.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1056.92" y="1199.41">Payment partners: UPI apps, banks, </tspan><tspan x="1123.15" y="1216.41">gateways, NPCI</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1076.23" y="1234.55">Process every share. A UPI payment </tspan><tspan x="1068.67" y="1248.55">pending at the deadline lands on them.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="18.6144" letter-spacing="-0.011em"><tspan x="876.231" y="1496.33">Movie Go&#x2019;ers</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="821.927" y="1518.28">Other people booking the same show. A </tspan><tspan x="831.226" y="1532.28">seat on hold is a seat they can&#39;t buy.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" letter-spacing="-0.011em"><tspan x="1251.16" y="373.694">Studios and distributors</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1224.91" y="393.839">Read sell-through as a film&#39;s success. </tspan><tspan x="1229.34" y="407.839">Inflated &#34;sold&#34; counts mislead them.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" letter-spacing="-0.011em"><tspan x="1451.71" y="534.825">Event organizers</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-style="italic" letter-spacing="-0.011em"><tspan x="1445.97" y="555.825">Concert screening</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1412.12" y="575.969">Care that real fans get tickets, not </tspan><tspan x="1480.98" y="589.969">scalpers.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1493.41" y="766.087">Regulators: RBI, CCPA, state </tspan><tspan x="1499.08" y="783.087">governments, cyber police</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1482.7" y="801.231">Set rules on fees, holding money, dark </tspan><tspan x="1526.69" y="815.231">patterns and scalping.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1412.21" y="1387.34">Investors: Network18/Reliance, </tspan><tspan x="1483.77" y="1404.34">KKR, TPG</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1415.12" y="1422.49">Want growth without leaking margin.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1260.84" y="1551.38">Competitors: District, PVR INOX </tspan><tspan x="1295.86" y="1568.38">app, Paytm, PhonePe</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1260.49" y="1586.53">Set what users expect. District already </tspan><tspan x="1338.17" y="1600.53">splits bills.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1023.89" y="1690.99">Media and public opinion</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1043.35" y="1709.13">One bad rush becomes </tspan><tspan x="1049.1" y="1723.13">#BookMyShowScam.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="558.286" y="785.828">People paying for someone </tspan><tspan x="635.336" y="802.828">else</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="552.303" y="820.972">A partner, parent or friend covering </tspan><tspan x="590.755" y="834.972">more than one share.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="611.904" y="1009.02">Friends who can&#39;t pay by UPI</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="617.817" y="1027.16">Students on a parent&#39;s UPI, older </tspan><tspan x="644.034" y="1041.16">relatives, foreign cards.</tspan></text>
-<rect x="477.222" y="1186.11" width="196.614" height="78.1046" rx="8.72549" stroke="#8C8780" stroke-width="1.1634" stroke-dasharray="4.65 3.49"/>
-<text fill="#8C8780" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="9.30719" font-weight="600" letter-spacing="0.08em"><tspan x="559.566" y="1202.56">NICHE</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="508.943" y="1221.74">The friendship itself</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="487.57" y="1239.88">Shaming a late payer can fix the </tspan><tspan x="491.399" y="1253.88">money and still hurt the group.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="844.82" y="1318.59">Solo movie-goers</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="802.072" y="1336.74">Fill the single seats left after a partial </tspan><tspan x="882.084" y="1350.74">release.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="930.984" y="1047.05">Cinema floor staff and ticket </tspan><tspan x="995.225" y="1064.05">scanners</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="910.141" y="1082.19">Let friends in one by one, including after a </tspan><tspan x="1006.22" y="1096.19">refund.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="772.793" y="511.937">Cinema ticketing systems</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="744.934" y="530.081">Hold seats on the cinema&#39;s side, and may </tspan><tspan x="820.441" y="544.081">cap how long.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1090.85" y="818.44">BMS growth team</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1048.02" y="836.584">Every friend who pays from a link is a </tspan><tspan x="1098.22" y="850.584">potential new user.</tspan></text>
-<rect x="306.841" y="1374.35" width="219.882" height="78.1046" rx="8.72549" stroke="#8C8780" stroke-width="1.1634" stroke-dasharray="4.65 3.49"/>
-<text fill="#8C8780" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="9.30719" font-weight="600" letter-spacing="0.08em"><tspan x="400.819" y="1390.79">NICHE</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="330.836" y="1409.98">Banks funding card offers</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="329.471" y="1428.12">&#34;Buy one get one&#34; assumes one </tspan><tspan x="345.268" y="1442.12">card pays for every ticket.</tspan></text>
-<rect x="550.861" y="1473.82" width="219.882" height="95.1046" rx="8.72549" stroke="#8C8780" stroke-width="1.1634" stroke-dasharray="4.65 3.49"/>
-<text fill="#8C8780" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="9.30719" font-weight="600" letter-spacing="0.08em"><tspan x="644.839" y="1490.26">NICHE</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="568.946" y="1509.45">Messaging providers: push, </tspan><tspan x="575.197" y="1526.45">SMS, WhatsApp Business</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="574.269" y="1544.59">Carry the reminders. WhatsApp </tspan><tspan x="583.727" y="1558.59">messages cost BMS money.</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1573.4" y="1055.77">Data privacy &#xb7; DPDP Act 2023</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1573.6" y="1073.92">Limits who can see who hasn&#39;t paid, </tspan><tspan x="1615.66" y="1087.92">and contact imports.</tspan></text>
-<rect x="1516.14" y="1179.43" width="219.882" height="78.1046" rx="8.72549" stroke="#8C8780" stroke-width="1.1634" stroke-dasharray="4.65 3.49"/>
-<text fill="#8C8780" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="9.30719" font-weight="600" letter-spacing="0.08em"><tspan x="1610.12" y="1195.88">NICHE</tspan></text>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="13.9608" font-weight="500" letter-spacing="0em"><tspan x="1555.19" y="1215.06">Tax authorities (GST)</tspan></text>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="11.634" letter-spacing="0em"><tspan x="1539.27" y="1233.2">A hold fee or deposit is taxable; </tspan><tspan x="1535.7" y="1247.2">each friend may need an invoice.</tspan></text>
-<rect x="52.5" y="60.886" width="27" height="15" rx="3.5" stroke="#8C8780" stroke-dasharray="4 3"/>
-<text fill="#6B6B6B" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="12" letter-spacing="0em"><tspan x="90" y="72.7496">Dashed box = niche or lateral stakeholder: worth one line in the case study, not a design driver</tspan></text>
-<rect x="375.094" y="1111.82" width="115.259" height="44.4304" fill="#FFE6BE"/>
-<text fill="black" style="white-space: pre" xml:space="preserve" font-family="Inter" font-size="5.81699" font-style="italic" font-weight="300" letter-spacing="-0.011em"><tspan x="380.688" y="1121.34">A student budget (&#x20b9;2,500&#x2013;3,000 is a </tspan><tspan x="380.688" y="1130.34">lot at 21), a 5&#x2013;10 minute seat timer, the </tspan><tspan x="380.688" y="1139.34">show selling out, planning happens on </tspan><tspan x="380.688" y="1148.34">WhatsApp, outside BMS</tspan></text>
-</svg></div>
-    <span class="pz-hint">Drag to pan · pinch or Ctrl + scroll to zoom</span>
-    <div class="pz-ui"><button class="zo" aria-label="Zoom out">−</button><button class="zi" aria-label="Zoom in">+</button><button class="rs">Reset</button></div></div>
-  <div class="levels">
-    <div class="lv"><i style="background:#BB5555"></i><div><b>Primary</b>In the booking: they choose, pay or sit in the seat.</div></div>
-    <div class="lv"><i style="background:#678457"></i><div><b>Secondary</b>Run, supply or pay for the booking.</div></div>
-    <div class="lv"><i style="background:#4C61A6"></i><div><b>Tertiary</b>Shape the rules and the market around it.</div></div>
-    <div class="lv"><i style="background:#fff;border:2px dashed #9AA0AE"></i><div><b>Dashed</b>Niche: matters in a few cases.</div></div>
-  </div>
-
-  <h3 class="subh">Understanding social dynamics</h3>
-  <p class="b tight">Not every friend says yes the same way. Each one sits somewhere on this line, and each needs a different amount of time.</p>
-  <div class="spec rv">
-    <div class="ends"><span>Won't come</span><span>Ready now</span></div>
-    <div class="grad"></div>
-    <div class="ticks">
-      <div class="tk"><b>Immediate no</b>Out from the start. Easy.</div>
-      <div class="tk"><b>Flaker</b>Says yes, cancels last minute.</div>
-      <div class="tk"><b>Slow payer</b>Will pay, another day.</div>
-      <div class="tk"><b>No app</b>Lives under a rock, will pay.</div>
-      <div class="tk"><b>Soft yes</b>Will pay in a while.</div>
-      <div class="tk"><b>Quick yes</b>Pays as soon as asked.</div>
-    </div>
-  </div>
-  <p class="b tight">Only the two ends are simple. The rest slowly move into ambiguity the closer they get to the centre, and today the planner absorbs that uncertainty.</p>
-
-  <h3 class="subh">What the planner carries</h3>
-  <div class="load">
-    <div class="ld rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M5 7h.01M5 17h.01"/><path d="M9 7h10M9 12h10M9 17h6"/></svg></span><b>Tracking who's in</b><span>Polls, DMs and maybes</span></div>
-    <div class="ld rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><b>Fronting ₹2,500–3,000</b><span>From their own bank account</span></div>
-    <div class="ld rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v5"/><path d="M5 12h14v4H5zM7 16v4M17 16v4"/></svg></span><b>Racing the seat map</b><span>Good seats go while people decide</span></div>
-    <div class="ld rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12Z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg></span><b>Chasing UPI for days</b><span>Outside BookMyShow</span></div>
-    <div class="ld rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 19.5a6.5 6.5 0 0 1 11-4.6"/><path d="m16 15 5 5M21 15l-5 5"/></svg></span><b>Absorbing dropouts</b><span>A flaker's seat is the planner's loss</span></div>
-  </div>
-</div></section>
-
-<!-- 04 INTERVIEWS -->
-<section class="sec" id="interviews"><div class="w">
-  <span class="eyebrow kick">Primary research</span>
-  <h2>Four interviews.</h2>
-  <p class="sq">“The wait hurts more than the money.”</p>
-  <div class="people">
-    <div class="person rv"><h4>Kalyan, 19</h4><span class="role">Tag-along</span><dl><dt>Group</dt><dd>4 friends</dd><dt>Pays back</dt><dd>On GPay</dd></dl></div>
-    <div class="person rv"><h4>Prashant, 25</h4><span class="role">Tag-along</span><dl><dt>Group</dt><dd>6 friends</dd><dt>Pays back</dt><dd>Splitwise; books ASAP on his own card</dd></dl></div>
-    <div class="person rv"><h4>Sushmitha, 23</h4><span class="role">Work-group organiser</span><dl><dt>Group</dt><dd>7–8 colleagues</dd><dt>Pays back</dt><dd>GPay group</dd></dl></div>
-    <div class="person rv"><h4>Diganta, 26</h4><span class="role">Organiser</span><dl><dt>Group</dt><dd>Varies</dd><dt>How</dt><dd>Polls first, then books the best block</dd></dl></div>
-  </div>
-  <div class="find">
-    <div class="f rv"><div class="ppl" role="img" aria-label="4 of 4 interviewees"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">4/4 <em>people said</em></span><b>Book first, collect later</b><p>Whoever booked paid for the whole group, then collected later on GPay, Splitwise or UPI, outside BookMyShow.</p></div>
-    <div class="f rv"><div class="ppl" role="img" aria-label="3 of 3 people said"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">3/3 <em>people said</em></span><b>Lost good seats waiting</b><p>Three people lost good seats while waiting for friends to decide.</p></div>
-    <div class="f rv"><div class="ppl" role="img" aria-label="3 of the 3 people asked"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">3/3 <em>people said</em></span><b>Asking for money back isn’t awkward</b><p>Reminding friends to pay felt normal to everyone asked, and money came back in 1–3 days. The real stress is not knowing who will turn up.</p></div>
-    <div class="f rv"><div class="ppl" role="img" aria-label="3 of 3 people said"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">3/3 <em>people said</em></span><b>Where you sit decides if you go</b><p>People want centre seats, not too close to the screen, with the whole group together. If they can’t get them, they change the show or skip the movie.</p></div>
-  </div>
-  <p class="pkey"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span> said so </p>
-  <div class="quotes">
-    <blockquote class="rv">“Two people said they would join us much later… we had to panic and book tickets and hope that they get seats next to us.”<cite>Sushmitha, 23 · organises for her work group</cite></blockquote>
-    <blockquote class="rv">“I want to book ASAP. I don't want to waste time getting money from everyone.”<cite>Prashant, 25</cite></blockquote>
-    <blockquote class="rv">“If everybody’s free, they’ll instantly pay. Or else we’ll be waiting for every guy to say okay.”<cite>Kalyan, 19 · usually tags along</cite></blockquote>
-    <blockquote class="rv">“The payment should be independent… or someone else can make the payment on your behalf.”<cite>Diganta, 26 · organiser</cite></blockquote>
-  </div>
-
-  <h3 class="subh">Questioning my hypotheses</h3>
-  <div class="hyp hyp2">
-    <div class="hh"><span>Prior assumption</span><span>After the interviews</span></div>
-    <div class="r rv"><div class="pre"><b>The organiser doesn't mind paying; they mind being the bank</b></div><div class="post"><p>Asking for money back isn't always awkward. The pain is the wait and the risk.</p></div></div>
-    <div class="r rv"><div class="pre"><b>“I'm in” costs nothing; paying is the real commitment</b></div><div class="post"><p>Yeses drag on for days. Diganta’s own fix was for everyone to pay for their own seat, because it “ensures accountability”.</p></div></div>
-    <div class="r rv"><div class="pre"><b>Seats are only scarce for some shows</b></div><div class="post"><p>Seats were lost for big releases and weekend prime time.</p></div></div>
-    <div class="r rv"><div class="pre"><b>For BookMyShow, splitting payment is cheap; holding seats is expensive</b></div><div class="post"><p>Needs BookMyShow data. An unsold held seat costs about ₹17–39 of fee.</p></div></div>
-  </div>
-  <div class="big-q rv"><p>“Free seat blocking doesn't help the business.”</p><span>A free block of seats is the cheapest way to take them from other buyers, and an unsold held seat costs BookMyShow its fee and the cinema its ticket.</span></div>
-</div></section>
-
-<!-- 05 SECONDARY -->
-<section class="sec alt" id="secondary"><div class="w">
-  <span class="eyebrow kick">Secondary research</span>
-  <h2>What does the internet say <span class="dim">about BookMyShow?</span></h2>
+<section class="sec alt" id="current"><div class="w">
+  <span class="eyebrow kick">The current experience</span>
+  <h2>BookMyShow lets one person book and pay for the entire group.</h2>
+  <p class="v2intro">Here's what happens when a group tries to book tickets together.</p>
   <div class="board rv" id="board">
     <div class="bd-ui"><span class="bd-hint">Drag the notes around</span><button class="bd-rs" type="button">Tidy up</button></div>
-    <div class="note n-y1" style="--r:1.6deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>BookMyShow reviewers</span><span class="k">38%</span><b>of complaints are about customer support</b><p>Most complaints were about not reaching support. Refunds came next, at 26%. A confusing screen means more complaints.</p><span class="tag">Keep states obvious</span></div>
-    <div class="note n-y2" style="--r:-1.1deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>BookMyShow users</span><span class="k">4.7 vs 1.3</span><b>rating on the App Store vs complaint sites</b><p>People rate the app well when booking works. They rate it badly when money goes wrong.</p><span class="tag">Get money right</span></div>
-    <div class="note n-y0" style="--r:2.4deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>Anyone booking one seat</span><span class="k">₹46</span><b>fee on a ₹280 seat</b><p>This fee is how BookMyShow makes money. A held seat that doesn’t sell earns nothing.</p><span class="tag">No free holds</span></div>
-    <div class="note n-y1" style="--r:1.2deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>Restaurant diners</span><span class="k">8% → 3.7%</span><b>no-shows after restaurants took a deposit</b><p>A small deposit halved no-shows on Tock. Prepaid tables dropped to 0.89%.</p><span class="tag">Deposits work</span></div>
-    <div class="note n-y2" style="--r:-2deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>Concert fans</span><span class="k">under 5%</span><b>resale once buyers were verified</b><p>Ticketmaster tied tickets to real people. Resale dropped from 20–30% to under 5%.</p><span class="tag">Identity beats limits</span></div>
-    <div class="note n-y0" style="--r:2deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>One ticket broker</span><span class="k">49</span><b>accounts one broker used</b><p>He used them to get past a 6-ticket limit. Limits alone don’t stop scalpers.</p><span class="tag">Verify the person</span></div>
-    <div class="note n-y1" style="--r:-1.4deg" tabindex="0" aria-roledescription="movable note"><span class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg>Festival groups</span><span class="k">48 h</span><b>for friends to pay on Festicket</b><p>One person books, and friends get 48 hours to pay. It works, but it’s too long for a movie.</p><span class="tag">Precedent exists</span></div>
+    <div class="note n-y0" style="--r:-2.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">01</span><b>One person makes the booking.</b><p>The organiser selects all the seats and pays for everyone.</p></div>
+    <div class="note n-y1" style="--r:1.6deg" tabindex="0" aria-roledescription="movable note"><span class="k">02</span><b>Payments happen outside BookMyShow.</b><p>Friends repay through UPI, often after multiple reminders.</p></div>
+    <div class="note n-y2" style="--r:-1.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">03</span><b>Seats have only two outcomes.</b><p>They're either available or booked. There's no way to reserve a seat while waiting for someone to confirm.</p></div>
+    <div class="note n-y1" style="--r:2.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">04</span><b>Waiting comes at a cost.</b><p>By the time everyone is ready, the preferred seats may already be taken.</p></div>
   </div>
-  <p class="src">Sources: 39 reviews from the <a href="https://apps.apple.com/in/app/id405894842" target="_blank" rel="noopener">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.bt.bms" target="_blank" rel="noopener">Google Play</a>, <a href="https://www.trustpilot.com/review/www.bookmyshow.com" target="_blank" rel="noopener">Trustpilot</a> and <a href="https://www.mouthshut.com/" target="_blank" rel="noopener">MouthShut</a>, ratings checked 19 Nov 2026; <a href="https://medium.com/@nickkokonas/fake-reservations-are-just-an-ot-appetizer-e5b143fb751a" target="_blank" rel="noopener">Tock no-show data, 2017</a> (vendor-reported); <a href="https://www.nbcnews.com/pop-culture/ticketmaster-says-verified-fan-registration-doesnt-measure-fandom-fans-rcna81187" target="_blank" rel="noopener">Ticketmaster Verified Fan</a>; <a href="https://www.ftc.gov/node/297636" target="_blank" rel="noopener">FTC v. Key Investment Group</a>; <a href="https://techcrunch.com/2019/09/18/with-a-little-help-from-my-friends/amp/" target="_blank" rel="noopener">Festicket “Pay with Friends”</a>.</p>
 </div></section>
 
-<!-- 02 COMPETITORS -->
-<section class="sec" id="rivals"><div class="w">
-  <span class="eyebrow kick">Who else wants these users?</span>
-  <h2>Competitors</h2>
-  <div class="rivals">
-    <article class="rival rv">
-      <div class="logo"><img src="img/logo-district.png" alt="District by Zomato"></div>
-      <div class="thr"><span>Threat if groups go unserved</span><div class="m"><i class="on"></i><i class="on"></i><i class="on"></i></div><b>High</b></div>
-      <h4>Today</h4>
-      <ul>
-        <li>Built on Paytm's ticketing, bought for <b>₹2,048 Cr</b> in 2024</li>
-        <li>Going-out order value <b>+60% a year</b>, to ₹3,218 Cr a quarter</li>
-        <li>PVR INOX bookings through it up <b>60%</b> vs ~4% elsewhere (Apr–Sep 2026)</li>
-        <li>Already lets you <b>share a seat map</b> with friends</li>
-      </ul>
-      <h4>If BookMyShow ignores groups</h4>
-      <p>Seat-map sharing plus Zomato's dining and payments is one step from booking the whole night as a group, with a split built in. It runs at a loss to buy share, so it can afford to.</p>
-    </article>
-    <article class="rival rv">
-      <div class="logo"><img src="img/logo-pvrinox.png" alt="PVR INOX"></div>
-      <div class="thr"><span>Threat if groups go unserved</span><div class="m"><i class="on"></i><i class="on"></i><i></i></div><b>Medium</b></div>
-      <h4>Today</h4>
-      <ul>
-        <li>India's largest multiplex chain, and BookMyShow's biggest <b>supplier</b></li>
-        <li><b>Passport</b>: 10 weekday movies for ₹699, only on its own app</li>
-        <li><b>ScreenIt</b>: create or join a custom show, only on its own app</li>
-        <li>Food sells almost as much as tickets (₹1,618 Cr vs ₹1,894 Cr, FY23)</li>
-      </ul>
-      <h4>If BookMyShow ignores groups</h4>
-      <p>ScreenIt is already a group feature. If groups have to book direct to get one, the chain keeps the whole fee, the customer and the snack order.</p>
-    </article>
-    <article class="rival rv">
-      <div class="logo"><img src="img/logo-scenes.png" alt="Swiggy Scenes"></div>
-      <div class="thr"><span>Threat if groups go unserved</span><div class="m"><i class="on"></i><i></i><i></i></div><b>Low, for now</b></div>
-      <h4>Today</h4>
-      <ul>
-        <li>Launched Dec 2024 inside the Swiggy app, under Dineout</li>
-        <li>Restaurant events: DJ nights, live music, New Year parties</li>
-        <li><b>No movies</b> yet; a few big cities</li>
-        <li>80% of Swiggy One members use two or more services</li>
-      </ul>
-      <h4>If BookMyShow ignores groups</h4>
-      <p>Groups already book tables together on Dineout. Adding a film to that dinner turns Scenes into a group night-out app overnight.</p>
-    </article>
+<section class="sec" id="gap"><div class="w">
+  <span class="eyebrow kick">The experience gap</span>
+  <h2>Pay for everyone or risk losing the seats. There's no middle ground.</h2>
+  <p class="v2intro">The existing booking flow treats a group booking as one transaction. But in reality, each person makes their decision at a different time.</p>
+  <div class="v2cards c3">
+    <div class="v2c rv"><i>—</i><b>The organiser takes on all the risk.</b><p>They pay upfront and are responsible for collecting everyone's share.</p></div>
+    <div class="v2c rv"><i>—</i><b>Booking separately doesn't solve it.</b><p>Friends who book later may end up sitting apart.</p></div>
+    <div class="v2c rv"><i>—</i><b>The booking can fall through.</b><p>If the group takes too long to decide, nobody ends up booking.</p></div>
   </div>
-  <div class="frame rv"><span class="fl">My read</span><p>The person who plans the movie picks the app, and everyone else follows. <span class="dim">If another app handles groups better, BookMyShow loses the whole group, not just one customer.</span></p></div>
+  <div class="v2opp rv"><span>The opportunity</span><p>Let people secure seats together without requiring everyone to pay at the same time.</p></div>
 </div></section>
 
-<!-- 06 HOLD UP -->
-<section class="sec alt" id="holdup"><div class="w">
-  <div class="hd"><span class="eyebrow kick">So, what did I design?</span>
-  <h2 class="brand">Hold up.</h2></div>
-  <div class="proto-grid">
-    <div class="intro">
-      <p class="def">Hold up gives the user the chance to <b>reserve some seats for a short time</b> by paying a small reservation fee. While booking, they can pay for everything upfront, or <b>pay for the seats they know are confirmed</b> and leave the rest for their friends to confirm.</p>
+<section class="sec alt" id="solution"><div class="w">
+  <span class="eyebrow kick">The proposed solution</span>
+  <h2>Pay for your seats. Hold the rest with a small deposit.</h2>
+  <p class="v2intro">I introduced Hold up, a seat-hold option that allows the organiser to pay for their own tickets and temporarily reserve seats for friends who haven't paid yet.</p>
+  <ol class="v2steps">
+    <li class="rv"><i>01</i><span>Pay the full amount for your own seats.</span></li>
+    <li class="rv"><i>02</i><span>Pay an ₹80 deposit for every seat you want to hold.</span></li>
+    <li class="rv"><i>03</i><span>Friends receive a payment link to complete their booking.</span></li>
+    <li class="rv"><i>04</i><span>The ₹80 deposit is deducted from the ticket price when the friend pays.</span></li>
+    <li class="rv"><i>05</i><span>If a seat remains unpaid, it is released four hours before the show. The deposit is retained.</span></li>
+  </ol>
+  <p class="v2close">Hold up gives the group time to confirm without making the organiser responsible for the entire payment.</p>
+</div></section>
+
+<section class="sec" id="proto"><div class="w">
+  <div class="hd"><span class="eyebrow kick">Explore the prototype</span>
+  <h2>Five seats. Three paid. Two waiting for payment.</h2></div>
+  <p class="v2intro">The prototype demonstrates how a group booking moves from seat selection to payment, including what happens to seats that are held but not yet paid for. You can explore both sides of the experience: the organiser selects seats, chooses which ones to hold and tracks pending payments, and the friend opens the shared link and pays for their reserved seat.</p>
+  <div class="pframe">
+    <div class="ph"><span class="kb l" style="top:132px;height:30px"></span><span class="kb l" style="top:188px;height:58px"></span><span class="kb l" style="top:258px;height:58px"></span><span class="kb r" style="top:212px;height:86px"></span><div class="bz"><iframe id="pfr" src="prototype.html" title="Interactive prototype of Hold up"></iframe></div></div>
+    <div class="pseg" role="tablist" aria-label="Whose view"><button class="on" data-f="org" role="tab" aria-selected="true">Organiser</button><button data-f="fr" role="tab" aria-selected="false">Friend</button></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="flow"><div class="w">
+  <span class="eyebrow kick">How the new flow works</span>
+  <h2>Five screens carry the change. Two are new, three gain a state.</h2>
+  <div class="v2flow">
+    <div class="fr rv">
+      <figure><video src="shots/01-bookingtype.mp4?v=2" poster="shots/01-bookingtype.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Booking type screen: choosing between paying for everyone and holding seats for friends"></video></figure>
+      <div class="tx"><h3>Choose between paying upfront and holding seats</h3>
+        <p>The flow starts by asking how the organiser wants to pay. They can either pay for the entire group, as they do today, or use Hold up to hold seats for friends. The ₹80 deposit and release conditions are explained upfront, so users know what they're committing to before selecting seats.</p></div>
     </div>
-    <div class="pframe">
-      <div class="ph"><span class="kb l" style="top:132px;height:30px"></span><span class="kb l" style="top:188px;height:58px"></span><span class="kb l" style="top:258px;height:58px"></span><span class="kb r" style="top:212px;height:86px"></span><div class="bz"><iframe id="pfr" src="prototype.html" title="Interactive prototype of the Hold up booking flow"></iframe></div></div>
-      <div class="pseg" role="tablist" aria-label="Whose view"><button class="on" data-f="org" role="tab" aria-selected="true">Organiser</button><button data-f="fr" role="tab" aria-selected="false">Friend</button></div>
+    <div class="fr rv">
+      <figure><video src="shots/02-reserve.mp4" poster="shots/02-reserve.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Choosing how many seats to hold: the paying and held split, deposits and total update with each number"></video></figure>
+      <div class="tx"><h3>Decide how many seats to hold</h3>
+        <p>The organiser chooses how many tickets they want to pay for and how many they want to reserve. A live breakdown shows:</p>
+        <ul><li>Number of fully paid seats</li><li>Number of seats being held</li><li>Deposit required</li><li>Remaining amount each friend will need to pay</li></ul></div>
     </div>
-  </div>
-  <div class="cmp2 solo">
-        <div class="c"><h4>Group of 5 · ₹440 seats · 2 unsure</h4>
-          <div class="track"><div style="width:100%;background:#0E1014">Today · ₹2,200 upfront</div></div>
-          <div class="track" style="margin-top:8px"><div style="width:60%;background:#DC354B">Hold up · 3 paid</div><div style="width:7.3%;background:#F7A9B5"></div><div style="background:transparent;color:var(--body);font-weight:500">+ 2 × ₹80 held</div></div>
-          <div class="row"><span>With Hold up, paid now</span><b>₹1,480</b></div>
-          <div class="row"><span>Lost if a friend flakes</span><span><b style="font-size:16px;color:var(--faint);text-decoration:line-through;margin-right:8px">₹440</b><b>₹80</b></span></div>
-        </div>
-  </div>
-  <div class="strip5">
-    <figure class="rv"><video src="shots/01-bookingtype.mp4?v=2" poster="shots/01-bookingtype.jpg" autoplay muted loop playsinline preload="auto"></video><figcaption><b>Pay upfront or Hold up</b>Chosen before picking seats</figcaption></figure>
-    <figure class="rv"><video src="shots/02-reserve.mp4" poster="shots/02-reserve.jpg" autoplay muted loop playsinline preload="auto" aria-label="Choosing how many seats to hold: the paying and held split, deposits and total update with each number"></video><figcaption><b>Hold 1 to all but one</b>₹80 deposit each</figcaption></figure>
-    <figure class="rv"><video src="shots/03-seatmap.mp4" poster="shots/03-seatmap.jpg" autoplay muted loop playsinline preload="auto" aria-label="Seat map: tapping a seat moves the group, and the held seats jump to the outer edge"></video><figcaption><b>Held seats on the edge</b>One side, one row</figcaption></figure>
-    <figure class="rv"><video src="shots/04-confirm.mp4" poster="shots/04-confirm.jpg" autoplay muted loop playsinline preload="auto" aria-label="Confirm booking: switching between Hold and Full price updates every line and the total"></video><figcaption><b>Every rupee shown</b>Switch modes at checkout</figcaption></figure>
-    <figure class="rv"><video src="shots/05-tickets.mp4" poster="shots/05-tickets.jpg" autoplay muted loop playsinline preload="auto" aria-label="Tickets: swiping from a confirmed ticket to a held seat with a live countdown, Ask to pay and Pay for them"></video><figcaption><b>Live status</b>Friends pay by SMS link</figcaption></figure>
-  </div>
-  <div class="tested rv">
-    <span class="tl-lab">User testing</span>
-    <p class="tl-big">“Much more convenient than before.”</p>
-    <p class="tl-sub">That was the common reaction when people tried the prototype: they compared it with how their group books today, where one person pays for everyone and chases UPI afterwards.</p>
+    <div class="fr rv">
+      <figure><video src="shots/03-seatmap.mp4" poster="shots/03-seatmap.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Seat map: paid seats in green and held seats in amber"></video></figure>
+      <div class="tx"><h3>See paid and held seats on the seat map</h3>
+        <p>The existing seat map needed to support a new state. I introduced amber for held seats, alongside the existing available, selected and booked states.</p>
+        <ul class="sw"><li><i style="background:#15803D"></i>Green: paid seats</li><li><i style="background:#F0C285;border-color:#9A5B00"></i>Amber: held seats awaiting payment</li><li><i style="background:#fff;border-color:#15803D"></i>Existing states: available and sold seats</li></ul></div>
+    </div>
+    <div class="fr rv">
+      <figure><video src="shots/04-confirm.mp4" poster="shots/04-confirm.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Confirm booking: the itemised payment breakdown"></video></figure>
+      <div class="tx"><h3>Review the complete payment breakdown</h3>
+        <p>Before confirming, the organiser sees an itemised summary that separates tickets they paid for, deposits on held seats, booking fees, the total charged to them, and the amount friends still need to pay. The friends' pending payments are shown separately, so they aren't mistaken for charges made to the organiser.</p></div>
+    </div>
+    <div class="fr rv">
+      <figure><video src="shots/05-tickets.mp4" poster="shots/05-tickets.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Tickets: a confirmed ticket with its QR code and a pending ticket with a countdown"></video></figure>
+      <div class="tx"><h3>Track confirmed and pending tickets</h3>
+        <p>After booking, the ticket screen distinguishes between paid and held seats. Confirmed tickets display their booking QR code, pending tickets display a countdown to the payment deadline, and friends can complete payment through their individual links. This makes the status of every seat visible after the initial booking.</p></div>
+    </div>
   </div>
   <div class="mocks">
     <div class="mrow"><figure class="m rv" style="flex:1.7778 1 0;aspect-ratio:1.7778"><img src="img/mk-seatmap.jpg" alt="Seat map with three paid and two held seats on the row edge"></figure></div>
@@ -1328,56 +1189,21 @@ nav .lg,nav .lk a,nav .nb{white-space:nowrap}
   </div>
 </div></section>
 
-<!-- 07 PAST ATTEMPTS -->
-<section class="sec" id="past"><div class="w">
-  <span class="eyebrow kick">Hasn't BookMyShow tried this before?</span>
-  <h2>BookMyShow tried this <b class="em">twice.</b> <span class="dim">Here's why it didn't stick.</span></h2>
-  <div class="hs-wrap">
-    <div class="hs" id="hs">
-      <article class="card">
-        <div class="pic"><img src="img/split-booking.jpg" alt="News headline about BookMyShow's split booking feature"><img src="img/upi-growth.jpg" alt="Chart of UPI growth"></div>
-        <div class="tx"><span class="yr">Dec 2016 → Feb 2018</span><h3>Split Tickets &amp; Split Cost</h3>
-          <p class="cp">Friends could pay their share through BookMyShow’s own MyWallet. When RBI’s KYC rules shut MyWallet on 28 Feb 2018, the split went with it, and by then UPI had made paying a friend free and instant outside the app.</p></div>
-      </article>
-      <article class="card">
-        <div class="pic"><img src="img/planit-article.jpg" alt="News headline about BookMyShow's Plan-it feature"></div>
-        <div class="tx"><span class="yr">Jun 2017 → 2018</span><h3>Plan-it group chat</h3>
-          <p class="cp">Groups could plan the outing inside the app, with about 70,000 daily users at launch. But chat only works if everyone is on the app, WhatsApp already owned the group, and Plan-it faded out without a shutdown notice.</p></div>
-      </article>
-      <article class="card lesson"><div class="tx"><span class="yr" style="color:#F7A9B5">The lesson</span><h3>Own the seats and the money, not the conversation.</h3><p>Hold up has no chat and no wallet. Friends get a link, pay by UPI, and the plan stays on WhatsApp.</p></div></article>
-    </div>
-    <div class="hs-nav"><button data-d="-1" aria-label="Previous">←</button><button data-d="1" aria-label="Next">→</button></div>
-  </div>
-  <p class="src">Sources: Split Tickets from <a href="https://www.fonearena.com/blog/?p=206341" target="_blank" rel="noopener">FoneArena</a>; MyWallet shutdown from <a href="https://inc42.com/?p=113825" target="_blank" rel="noopener">Inc42</a>; Plan-it from <a href="https://www.exchange4media.com/digital-news/bookmyshow%27s-in-app-chat-plan-it-draws-families-friends-into-the-movie-going-experience-69228.html" target="_blank" rel="noopener">exchange4media</a> and <a href="https://www.mediainfoline.com/techno/bookmyshow-introduces-its-in-app-chat-feature-plan-it" target="_blank" rel="noopener">MediaInfoline</a>. Linking Plan-it’s end to WhatsApp is my inference.</p>
-</div></section>
-
-<!-- 08 HMW -->
-<section class="sec alt" id="hmw"><div class="w">
-  <div class="eureka rv">
-    <span class="eyebrow kick">Eureka</span>
-    <p class="eu-line">Committing and paying are bundled into one person’s single transaction.</p>
-    <p class="eu-punch">So unchain them.</p>
-    <div class="chainwrap" tabindex="0" role="button" aria-label="Break the chain between committing and paying">
-      <span class="cw-l">Committing</span>
-      <svg class="chain" viewBox="0 0 474 80" aria-hidden="true">
-          <defs><linearGradient id="chg" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="65"><stop offset="0" stop-color="#9AA0AA"/><stop offset=".3" stop-color="#4A4F58"/><stop offset=".55" stop-color="#1A1C21"/><stop offset=".8" stop-color="#2C2F36"/><stop offset="1" stop-color="#5E636D"/></linearGradient></defs>
-          <g class="sp"><line x1="232.0" y1="26.0" x2="232.0" y2="10.0"/><line x1="241.0" y1="30.0" x2="252.0" y2="18.0"/><line x1="223.0" y1="30.0" x2="212.0" y2="18.0"/><line x1="232.0" y1="54.0" x2="232.0" y2="70.0"/><line x1="241.0" y1="50.0" x2="252.0" y2="62.0"/><line x1="223.0" y1="50.0" x2="212.0" y2="62.0"/></g>
-          <g class="cl" style="transform-origin:232.0px 40.0px"><path class="ch-halo" d="M190,40.0 A20.0,20.0 0 0 1 210.0,20 H232.0"/><path class="ch-m hl" d="M190,40.0 A20.0,20.0 0 0 1 210.0,20 H232.0"/><path class="ch-h" d="M190,40.0 A20.0,20.0 0 0 1 210.0,20 H232.0"/><path class="ch-halo" d="M130,40.0 A20.0,20.0 0 0 1 150.0,20 H194.0 A20.0,20.0 0 0 1 214,40.0"/><path class="ch-m" d="M130,40.0 A20.0,20.0 0 0 1 150.0,20 H194.0 A20.0,20.0 0 0 1 214,40.0"/><path class="ch-h" d="M130,40.0 A20.0,20.0 0 0 1 150.0,20 H194.0 A20.0,20.0 0 0 1 214,40.0"/><path class="ch-halo" d="M70,40.0 A20.0,20.0 0 0 1 90.0,20 H134.0 A20.0,20.0 0 0 1 154,40.0"/><path class="ch-m" d="M70,40.0 A20.0,20.0 0 0 1 90.0,20 H134.0 A20.0,20.0 0 0 1 154,40.0"/><path class="ch-h" d="M70,40.0 A20.0,20.0 0 0 1 90.0,20 H134.0 A20.0,20.0 0 0 1 154,40.0"/><path class="ch-halo" d="M10,40.0 A20.0,20.0 0 0 1 30.0,20 H74.0 A20.0,20.0 0 0 1 94,40.0"/><path class="ch-m" d="M10,40.0 A20.0,20.0 0 0 1 30.0,20 H74.0 A20.0,20.0 0 0 1 94,40.0"/><path class="ch-h" d="M10,40.0 A20.0,20.0 0 0 1 30.0,20 H74.0 A20.0,20.0 0 0 1 94,40.0"/><path class="ch-halo" d="M10,40.0 A20.0,20.0 0 0 0 30.0,60 H74.0 A20.0,20.0 0 0 0 94,40.0"/><path class="ch-m" d="M10,40.0 A20.0,20.0 0 0 0 30.0,60 H74.0 A20.0,20.0 0 0 0 94,40.0"/><path class="ch-h" d="M10,40.0 A20.0,20.0 0 0 0 30.0,60 H74.0 A20.0,20.0 0 0 0 94,40.0"/><path class="ch-halo" d="M70,40.0 A20.0,20.0 0 0 0 90.0,60 H134.0 A20.0,20.0 0 0 0 154,40.0"/><path class="ch-m" d="M70,40.0 A20.0,20.0 0 0 0 90.0,60 H134.0 A20.0,20.0 0 0 0 154,40.0"/><path class="ch-h" d="M70,40.0 A20.0,20.0 0 0 0 90.0,60 H134.0 A20.0,20.0 0 0 0 154,40.0"/><path class="ch-halo" d="M130,40.0 A20.0,20.0 0 0 0 150.0,60 H194.0 A20.0,20.0 0 0 0 214,40.0"/><path class="ch-m" d="M130,40.0 A20.0,20.0 0 0 0 150.0,60 H194.0 A20.0,20.0 0 0 0 214,40.0"/><path class="ch-h" d="M130,40.0 A20.0,20.0 0 0 0 150.0,60 H194.0 A20.0,20.0 0 0 0 214,40.0"/><path class="ch-halo" d="M190,40.0 A20.0,20.0 0 0 0 210.0,60 H232.0"/><path class="ch-m hl" d="M190,40.0 A20.0,20.0 0 0 0 210.0,60 H232.0"/><path class="ch-h" d="M190,40.0 A20.0,20.0 0 0 0 210.0,60 H232.0"/></g>
-          <g class="cr" style="transform-origin:232.0px 40.0px"><path class="ch-halo" d="M370,40.0 A20.0,20.0 0 0 1 390.0,20 H434.0 A20.0,20.0 0 0 1 454,40.0"/><path class="ch-m" d="M370,40.0 A20.0,20.0 0 0 1 390.0,20 H434.0 A20.0,20.0 0 0 1 454,40.0"/><path class="ch-h" d="M370,40.0 A20.0,20.0 0 0 1 390.0,20 H434.0 A20.0,20.0 0 0 1 454,40.0"/><path class="ch-halo" d="M310,40.0 A20.0,20.0 0 0 1 330.0,20 H374.0 A20.0,20.0 0 0 1 394,40.0"/><path class="ch-m" d="M310,40.0 A20.0,20.0 0 0 1 330.0,20 H374.0 A20.0,20.0 0 0 1 394,40.0"/><path class="ch-h" d="M310,40.0 A20.0,20.0 0 0 1 330.0,20 H374.0 A20.0,20.0 0 0 1 394,40.0"/><path class="ch-halo" d="M250,40.0 A20.0,20.0 0 0 1 270.0,20 H314.0 A20.0,20.0 0 0 1 334,40.0"/><path class="ch-m" d="M250,40.0 A20.0,20.0 0 0 1 270.0,20 H314.0 A20.0,20.0 0 0 1 334,40.0"/><path class="ch-h" d="M250,40.0 A20.0,20.0 0 0 1 270.0,20 H314.0 A20.0,20.0 0 0 1 334,40.0"/><path class="ch-halo" d="M232.0,20 H254.0 A20.0,20.0 0 0 1 274,40.0"/><path class="ch-m hr" d="M232.0,20 H254.0 A20.0,20.0 0 0 1 274,40.0"/><path class="ch-h" d="M232.0,20 H254.0 A20.0,20.0 0 0 1 274,40.0"/><path class="ch-halo" d="M232.0,60 H254.0 A20.0,20.0 0 0 0 274,40.0"/><path class="ch-m hr" d="M232.0,60 H254.0 A20.0,20.0 0 0 0 274,40.0"/><path class="ch-h" d="M232.0,60 H254.0 A20.0,20.0 0 0 0 274,40.0"/><path class="ch-halo" d="M250,40.0 A20.0,20.0 0 0 0 270.0,60 H314.0 A20.0,20.0 0 0 0 334,40.0"/><path class="ch-m" d="M250,40.0 A20.0,20.0 0 0 0 270.0,60 H314.0 A20.0,20.0 0 0 0 334,40.0"/><path class="ch-h" d="M250,40.0 A20.0,20.0 0 0 0 270.0,60 H314.0 A20.0,20.0 0 0 0 334,40.0"/><path class="ch-halo" d="M310,40.0 A20.0,20.0 0 0 0 330.0,60 H374.0 A20.0,20.0 0 0 0 394,40.0"/><path class="ch-m" d="M310,40.0 A20.0,20.0 0 0 0 330.0,60 H374.0 A20.0,20.0 0 0 0 394,40.0"/><path class="ch-h" d="M310,40.0 A20.0,20.0 0 0 0 330.0,60 H374.0 A20.0,20.0 0 0 0 394,40.0"/><path class="ch-halo" d="M370,40.0 A20.0,20.0 0 0 0 390.0,60 H434.0 A20.0,20.0 0 0 0 454,40.0"/><path class="ch-m" d="M370,40.0 A20.0,20.0 0 0 0 390.0,60 H434.0 A20.0,20.0 0 0 0 454,40.0"/><path class="ch-h" d="M370,40.0 A20.0,20.0 0 0 0 390.0,60 H434.0 A20.0,20.0 0 0 0 454,40.0"/></g>
-        </svg>
-      <span class="cw-r">Paying</span>
-    </div>
-    <span class="eu-hint">Hover over the chain</span>
-  </div>
-  <div class="hd"><span class="eyebrow kick">What are we really solving?</span></div>
-  <div class="hmw">
-    <p class="q rv">How might we ensure that <span>little or no money is lost</span> and users get a <span>less risky way</span> of booking movies together?</p>
-    <div class="ps rv"><h4>Problem statement</h4><p>Group movie plans stall because securing seats means one person pays for everyone before the group has committed, so the organiser either takes on the risk or waits and loses good seats together.</p></div>
+<section class="sec" id="edge"><div class="w">
+  <span class="eyebrow kick">Edge cases</span>
+  <h2>The flow needs to work even when friends don't respond.</h2>
+  <p class="v2intro">A group booking doesn't always go as planned. I considered the following scenarios.</p>
+  <div class="acc">
+    <details><summary><span class="q">Nobody pays</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">Held seats are released at the deadline, and the deposits are retained. The organiser's fully paid tickets remain unaffected.</div></details>
+    <details><summary><span class="q">A friend doesn't respond, and the organiser wants to cover their seat</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">The organiser can pay the remaining amount from the pending ticket. The original ₹80 deposit is deducted from the ticket price.</div></details>
+    <details><summary><span class="q">A friend pays close to the deadline</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">The payment link remains available until the countdown expires. Once the deadline passes, the link expires along with the held seat.</div></details>
+    <details><summary><span class="q">Someone tries to reserve too many seats</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">Deposits are non-refundable, and at least one seat must be paid for in full. This prevents users from blocking an entire row using only small deposits.</div></details>
+    <details><summary><span class="q">A friend doesn't have a BookMyShow account</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">They receive a payment link that takes them directly to the payment flow, without requiring an app installation.</div></details>
+    <details><summary><span class="q">The organiser wants to pay for everyone</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">The existing pay-for-everyone option remains available. Users who don't need Hold up can continue with the familiar booking experience.</div></details>
   </div>
 </div></section>
 
-<!-- 09 FLOWS -->
-<section class="sec" id="flows"><div class="w">
+<section class="sec alt" id="flows"><div class="w">
   <span class="eyebrow kick">How does booking a group feel?</span>
   <h2>The booking as it should feel, <span class="dim">and as it often goes.</span></h2>
   <div class="tabs" role="tablist"><button class="on" data-t="best" role="tab" aria-selected="true">The perfect booking</button><button data-t="worst" role="tab" aria-selected="false">With constraints &amp; pain points</button></div>
@@ -1387,97 +1213,46 @@ nav .lg,nav .lk a,nav .nb{white-space:nowrap}
 
 </div></section>
 
-<!-- 10 METRICS -->
-<section class="sec alt" id="metrics"><div class="w">
-  <span class="eyebrow kick">How will we know it works?</span>
-  <h2>One number to steer by.</h2>
-  <div class="ns rv"><span class="star"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><div><small>North Star</small><h3>Group completion rate</h3><p>The share of Hold up bookings where every held seat ends up paid.</p></div></div>
-  <div class="sup">
-    <div class="s rv"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 3h5"/></svg></span><b>Time to fully paid</b><span>From hold to last payment</span></div>
-    <div class="s rv"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v5"/><path d="M5 12h14v4H5z"/><path d="M12 16v5m0 0-2-2m2 2 2-2"/></svg></span><b>Released and resold</b><span>Held seats that sell again</span></div>
-    <div class="s rv"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></span><b>Seats per booking</b><span>Do groups get bigger?</span></div>
-    <div class="s rv"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><b>Support per group</b><span>Refund and help contacts</span></div>
-    <div class="s rv"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg></span><b>Organiser repeat use</b><span>Do planners come back?</span></div>
-  </div>
-  <h3 class="subh">The 8 commandments of Hold up</h3>
-  <ul class="bl two">
-    <li class="rv"><i>01</i><div><b>Paying is what confirms a seat</b></div></li>
-    <li class="rv"><i>02</i><div><b>Every held seat costs ₹80, taken off its price</b></div></li>
-    <li class="rv"><i>03</i><div><b>At least one seat is always paid upfront</b></div></li>
-    <li class="rv"><i>04</i><div><b>Held seats sit on the outer edge of the group</b></div></li>
-    <li class="rv"><i>05</i><div><b>Holds last up to 5 hours, ending 2 hours before the show</b></div></li>
-    <li class="rv"><i>06</i><div><b>Friends pay from an SMS link, no app needed</b></div></li>
-    <li class="rv"><i>07</i><div><b>Unpaid seats are released; paid seats are never touched</b></div></li>
-    <li class="rv"><i>08</i><div><b>Every seat shows its status and a live countdown</b></div></li>
-  </ul>
-</div></section>
-
-<!-- 11 DARK PATTERNS + SCALPERS -->
-<section class="sec" id="trust"><div class="w">
-  <span class="eyebrow kick">Can people trust a fee and a timer?</span>
-  <h2>I read up on dark patterns <span class="dim">to make sure I wasn’t designing one.</span></h2>
-  <div class="tline">
-    <div class="ev rv"><small>Nov 2023</small><b>India bans 13 dark patterns</b><p>CCPA guidelines cover false urgency, drip pricing and more.</p></div>
-    <div class="ev rv"><small>BookMyShow</small><b>Notice over a pre-ticked ₹1 donation</b><p>Its own checkout has been flagged before.</p></div>
-    <div class="ev rv"><small>Jun 2025</small><b>Platforms told to self-audit</b><p>An advisory asks apps to check their own flows.</p></div>
-    <div class="ev rv"><small>Hold up</small><b>Checked against all 13</b><p>14 guardrails, written before the screens.</p></div>
-  </div>
-
-  <h3 class="subh">And the scalpers</h3>
-  <div class="scalp">
-    <div class="sc a rv"><span class="k">13M</span><p>logins for one Coldplay sale on BookMyShow, Sep 2024. Fans like Rohan don't stand a chance against bots and multiple accounts.</p><span class="k2">₹2,500 → ₹3 lakh</span><p style="margin-top:4px">what resold tickets were listed for.</p></div>
-    <div class="sc b rv"><h4>Why Hold up doesn't become a scalper's tool</h4><ul>
-      <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Every held seat costs ₹80. No free holds</li>
-      <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>At least one seat paid in full</li>
-      <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>One active hold per verified phone number</li>
-      <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Big events capped at 4 held seats</li>
-      <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Short windows that end hours before the show</li>
-      <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No resale path for a held seat</li></ul></div>
+<section class="sec" id="tradeoffs"><div class="w">
+  <span class="eyebrow kick">Design trade-offs</span>
+  <h2>Hold up needs to be useful for users without creating booking risks for BookMyShow.</h2>
+  <p class="v2intro">Four decisions shaped the final experience.</p>
+  <div class="v2cards c2 trade2">
+    <div class="v2c rv"><i>1</i><b>A paid deposit instead of a free hold</b><p>A free hold would make it easy to block seats without any commitment. A deposit introduces accountability and discourages users from reserving seats they don't intend to use.</p><div class="to"><span>Trade-off</span>The deposit adds friction at the point of booking.</div></div>
+    <div class="v2c rv"><i>2</i><b>The deposit is deducted from the ticket price</b><p>The ₹80 is an advance payment, not an additional fee. When a friend completes payment, the deposit is adjusted against their ticket.</p><div class="to"><span>Trade-off</span>BookMyShow doesn't earn additional revenue from deposits on successfully completed bookings. The intended benefit is recovering bookings that might otherwise be abandoned.</div></div>
+    <div class="v2c rv"><i>3</i><b>Seats are released four hours before the show</b><p>This gives friends a reasonable window to complete payment while allowing BookMyShow time to return unpaid seats to inventory.</p><div class="to"><span>Trade-off</span>Seats released close to the show may be harder to resell.</div></div>
+    <div class="v2c rv"><i>4</i><b>At least one seat must be paid for in full</b><p>This ensures every booking has a genuine financial commitment and prevents users from holding an entire group of seats through deposits alone.</p><div class="to"><span>Trade-off</span>Groups where nobody is ready to pay upfront cannot use Hold up.</div></div>
   </div>
 </div></section>
 
-<!-- 12 EDGE CASES -->
-<section class="sec alt" id="edge"><div class="w">
-  <span class="eyebrow kick">Edge cases and failure states</span>
-  <h2>What could go wrong?</h2>
-  <div class="acc">
-    <details><summary><span class="q">A friend doesn't pay by the deadline?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">Their seat is released when the hold ends and the ₹80 deposit is kept. Everyone who paid keeps their seat. Until then, the organiser can cover that seat from the pending ticket, and the ₹80 already paid is taken off the price.</div></details>
-    <details><summary><span class="q">Two people drop out of a group of six?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">Only their two seats are released. The four paid seats stay confirmed and together. Because held seats always sit on the outer side of the group, a released seat leaves a gap at the edge, never in the middle.</div></details>
-    <details><summary><span class="q">A friend doesn't have the BookMyShow app?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">They get an SMS from BookMyShow with the movie, seat, amount and deadline. The link opens in any browser; they verify with a one-time password, pay by UPI and get their own ticket. No install needed.</div></details>
-    <details><summary><span class="q">The organiser changes their mind at checkout?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">A Hold | Full price switch on the confirm screen turns held seats into paid ones, or back, without going back through the flow. The seats stay the same; only how they're paid for changes.</div></details>
-    <details><summary><span class="q">Can someone use holds to hoard seats?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">Holds cost ₹80 a seat and at least one seat must be paid in full. Each verified number gets one active hold, big events cap holds at four seats, and every hold ends hours before the show.</div></details>
-    <details><summary><span class="q">UPI is still pending when the timer ends?</span><span class="pr">Proposed</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">A short grace window lets the payment settle. If it fails, the seat is released and the money goes back to the payer's own account automatically.</div></details>
-    <details><summary><span class="q">The cinema cancels the show?</span><span class="pr">Proposed</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">Everyone is refunded individually to their own payment method, including the ₹80 deposits on held seats.</div></details>
-    <details><summary><span class="q">The show starts in a few hours?</span><span class="pr">Proposed</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">A hold lasts up to five hours and always ends at least two hours before the show, so late bookings get a shorter window. If that would leave less than 30 minutes, Hold up isn’t offered for the show.</div></details>
+<section class="sec alt" id="beforeafter"><div class="w">
+  <span class="eyebrow kick">Before and after</span>
+  <h2>From one person managing the entire payment to everyone paying their share.</h2>
+  <div class="v2ba">
+    <div class="col before rv"><h3>Existing booking</h3><ul>
+      <li><i>✕</i>One person pays for everyone</li><li><i>✕</i>Repayments happen outside the app</li><li><i>✕</i>No way to reserve pending seats</li><li><i>✕</i>Uncertain payment deadlines</li><li><i>✕</i>Friends risk sitting separately</li></ul></div>
+    <div class="col after rv"><h3>With Hold up</h3><ul>
+      <li><i>✓</i>Organiser pays for their own seats</li><li><i>✓</i>Friends pay through individual links</li><li><i>✓</i>Seats can be held with a deposit</li><li><i>✓</i>Clear payment countdown</li><li><i>✓</i>The group can secure seats together</li></ul></div>
   </div>
 </div></section>
 
-<!-- 14 PARKED -->
-<section class="sec" id="parked"><div class="w">
-  <span class="eyebrow kick">Alternate solutions</span>
-  <h2>Two ideas that didn't make it.</h2>
-  <div class="parked">
-    <div class="p rv"><span class="mk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span><h4>A UPI tie-up to revive the wallet</h4><p>BookMyShow ties up with a UPI provider, which brings split payments that now happen off the platform back under its control, and could bring back a wallet. <b>Why not:</b> a wallet is what killed Split Tickets in 2018, and UPI already does the job for free.</p></div>
-    <div class="p rv"><span class="mk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span><h4>Turn a lapsed deposit into F&amp;B credit for the organiser</h4><p>The ₹80 would come back as snacks. <b>Why not:</b> food is run and priced by the cinema, not BookMyShow, so it isn't BookMyShow's to give.</p></div>
+<section class="sec" id="learned"><div class="w">
+  <span class="eyebrow kick">What I learned</span>
+  <h2>Three things shaped how I approached this problem.</h2>
+  <div class="v2cards c3">
+    <div class="v2c rv"><i>1</i><b>Introducing a new state affects the entire experience.</b><p>Adding a held state wasn't just about changing the seat map. It affected the seat legend, price breakdown, confirmation screen, ticket screen and payment flow. Every part of the experience needed to communicate the difference between a paid and pending seat.</p></div>
+    <div class="v2c rv"><i>2</i><b>A good user experience needs to account for business constraints.</b><p>I initially considered free seat holds. However, without a commitment, users could block inventory without completing bookings. Introducing a deposit helped balance user flexibility with the risk of unused inventory.</p></div>
+    <div class="v2c rv"><i>3</i><b>Important information needs to appear when users need it.</b><p>The payment deadline affects whether users choose to hold a seat, complete payment or let it go. I made the deadline visible across the flow rather than relying on users to remember it from the initial explanation.</p></div>
   </div>
 </div></section>
 
-<!-- 15 CONCLUSION -->
 <section class="endlite" id="end">
-  <img class="eimg" src="img/end-home.jpg" alt="The BookMyShow home screen with an upcoming Godzilla Minus Zero booking, on a giant phone with two people sitting on top of it">
+  <img class="eimg" src="img/end-home.jpg" alt="The BookMyShow home screen with an upcoming booking, on a giant phone with two people sitting on top of it">
   <div class="w">
-    <span class="eyebrow kick">Conclusion and results</span>
-    <h2>What’s the benefit of this solution? <span class="dim">Groups get their seats, and BookMyShow doesn’t lose a rupee.</span></h2>
-    <div class="outs">
-      <div class="o"><b>No extra cost for BookMyShow</b><p>The only charge here is the convenience fee BookMyShow already collects, which is its business model. No wallet, no new partner, and every held seat is backed by ₹80, so an unsold seat is never free.</p></div>
-      <div class="o"><b>A better way to plan</b><p>The organiser pays for who’s sure. Everyone else gets a fair window and their own ticket. Testers found it much more convenient than booking today.</p></div>
-      <div class="o"><b>A dropout costs ₹80, not a ticket</b><p>If someone backs out, the organiser loses only the ₹80 deposit on that seat instead of a full ticket, and the seat goes back on sale. “No refund” stops being the story.</p></div>
-    </div>
     <div class="endnav">
-      <a class="pill" href="#holdup"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg> Back to the prototype</a>
+      <a class="pill" href="#proto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg> Back to the prototype</a>
       <a class="pill lt2" href="#top">Back to top <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
-    <p class="disc">A self-directed concept by Bhargav Ram. Not affiliated with BookMyShow, Zomato, Swiggy or PVR INOX; logos belong to their owners.</p>
   </div>
 </section>
 

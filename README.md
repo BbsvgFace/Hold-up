@@ -1,12 +1,22 @@
 # Hold up · group booking for BookMyShow
 
-A product design case study by Bhargav Ram (Navi UI/UX assignment, 48 hours, Nov 2026).
+A product design case study by Bhargav Ram.
 
-Hold up lets a group organiser pay for the seats they know are confirmed and hold the rest with a small ₹80 deposit, so friends can pay their own share from a link before the hold ends.
+Hold up lets a group organiser pay for their own seats and hold the rest with a small ₹80 deposit, so friends can pay their own share from a link before the hold ends.
 
-- `index.html` – the case study
+## Versions
+
+| Version | File | URL path | Notes |
+|---|---|---|---|
+| **v2** (live) | `v2.html`, also served as `index.html` | `/` and `/v2` | Original case-study writing with the current design, prototype, videos and mockups |
+| v1 | `v1.html` | `/v1` | Research-heavy version: stakeholders, interviews, secondary research, competitors, metrics |
+
+The git tag `v1` marks the last commit where v1 was the live page.
+
+## Shared files
+
 - `prototype.html` – the interactive prototype (self-contained)
-- `img/`, `shots/` – mockups, flows and screenshots
+- `img/`, `shots/` – mockups, flow charts, screen videos and posters
 
 Static site: no build step. Deploys on Vercel as-is.
 
