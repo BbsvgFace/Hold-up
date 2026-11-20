@@ -11,7 +11,7 @@ Hold up lets a group organiser pay for their own seats and hold the rest with a 
 | **v2** (live) | `v2.html`, also served as `index.html` | `/` and `/v2` | Original case-study writing with the current design, prototype, videos and mockups |
 | v1 | `v1.html` | `/v1` | Research-heavy version: stakeholders, interviews, secondary research, competitors, metrics |
 
-The git tag `v1` marks the last commit where v1 was the live page.
+Each version also has its own branch: `v1` (the last commit where v1 was the live page) and `v2`.
 
 ## Shared files
 
