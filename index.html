@@ -489,7 +489,7 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body)}
 .tline .ev small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--body)}
 .tline .ev b{display:block;font-size:15px;line-height:1.4;margin:4px 0}
 .tline .ev p{font-size:13.5px;color:var(--body);line-height:1.5}
-@media(max-width:820px){.tl{grid-template-columns:1fr 1fr}.tline::before{display:none}}
+@media(max-width:820px){.tline{grid-template-columns:1fr 1fr;row-gap:22px}.tline::before{display:none}}
 .map2{margin-top:20px;border-top:1px solid var(--line)}
 .map2 .r{display:grid;grid-template-columns:1fr 24px 1fr;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .map2 .r .bad{color:#B4233A;font-weight:500}
@@ -760,6 +760,49 @@ blockquote cite,.lede-cite{font-variation-settings:normal;font-family:var(--F)!i
 .endnav .pill.lt2:hover svg{transform:translateY(-2px)}
 .endlite .disc{margin-top:32px}
 @media (prefers-reduced-motion:reduce){.endlite .o,.endlite .o .ic,.endnav .pill,.endnav .pill svg{transition:none}.endlite .o:hover,.endnav .pill:hover{transform:none}}
+
+/* ===== responsive pass: phones, laptops (Windows/Mac), monitors ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* hero: always full width; height follows the image ratio, capped by the screen */
+header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw - 24px) * .5628),calc(100vh - 24px));max-height:none}
+@media(max-width:1024px) and (orientation:portrait){header.hero.banner{height:min(68vh,760px)}}
+@media(max-width:700px){header.hero.banner{height:min(76vh,640px);min-height:440px}}
+@media(max-width:380px){header.hero.banner{min-height:400px}}
+/* prototype phone: shrink to fit short laptop screens and small phones (zoom keeps layout space correct) */
+.pframe .ph{transform:none!important;margin:0!important}
+@media(min-width:441px) and (max-height:940px){.pframe .ph{zoom:.9}}
+@media(min-width:441px) and (max-height:860px){.pframe .ph{zoom:.82}}
+@media(min-width:441px) and (max-height:780px){.pframe .ph{zoom:.74}}
+@media(max-width:440px){.pframe .ph{zoom:.82}}
+@media(max-width:380px){.pframe .ph{zoom:.72}}
+@media(max-width:340px){.pframe .ph{zoom:.66}}
+/* small phones */
+@media(max-width:380px){
+  .w{padding:0 16px}
+  .tline{grid-template-columns:1fr}
+  .meta2,.intro3.solo .meta2{grid-template-columns:1fr}
+  .tabs button{padding:8px 10px;font-size:12px}
+  nav .nb{padding:8px 12px;font-size:12px}
+}
+/* large monitors */
+@media(min-width:1800px){
+  :root{--wrap:1320px}
+  body{font-size:17px}
+  p.b{font-size:17.5px}
+  .pz.map{max-width:880px}
+}
+@media(min-width:2300px){
+  :root{--wrap:1440px}
+  body{font-size:18px}
+  nav{width:min(1040px,calc(100% - 56px))}
+  .endlite .eimg{max-width:1800px}
+}
+/* hover effects only where a mouse exists (no sticky hovers on touch) */
+@media(hover:none){
+  .endlite .o:hover,.endnav .pill:hover,.mocks .m:hover img{transform:none;box-shadow:none}
+  .endlite .o:hover{box-shadow:0 10px 30px rgba(40,36,90,.07),0 2px 6px rgba(40,36,90,.04)}
+  .endlite .o:hover .ic{background:#FDECEF;color:#DC354B;transform:none}
+}
 </style>
 </head>
 <body>
