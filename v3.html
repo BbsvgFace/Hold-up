@@ -7,7 +7,7 @@
 <meta name="description" content="A BookMyShow booking flow that lets you reserve seats for friends before they've paid their share.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0E1014; --grey:#A3A9B7; --body:#5A6070; --faint:#9AA0AE;
@@ -51,18 +51,35 @@ p.b+p.b{margin-top:12px}
 .pill:hover{opacity:.86}
 .pill.lt{background:#fff;color:var(--ink)}
 
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .25s,border-color .25s}
-nav .in{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,28px);height:64px;display:flex;align-items:center;gap:24px}
-nav .lg{font-size:15px;font-weight:600;letter-spacing:-.02em;margin-right:auto;color:#fff;transition:color .25s}
+/* nav (floating pill, from v2) */
+nav{position:fixed;z-index:60;top:24px;left:50%;transform:translateX(-50%);width:min(900px,calc(100% - 56px))}
+nav .in{position:relative;height:54px;padding:0 7px 0 24px;display:flex;align-items:center;gap:24px;border-radius:100px;
+  background:rgba(255,255,255,.86);border:1px solid var(--line);box-shadow:0 8px 30px rgba(14,16,20,.08);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav .lg{font-family:"Google Sans Flex",var(--F);font-size:15px;font-weight:600;letter-spacing:-.02em;margin-right:auto;color:var(--ink);white-space:nowrap}
 nav .lk{display:flex;gap:20px}
-nav .lk a{font-size:14px;color:rgba(255,255,255,.78);transition:color .25s}
-nav .lk a:hover{color:#fff}
-nav .nb{font-size:13px;font-weight:500;padding:8px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.34);color:#fff;transition:.25s}
-nav.solid{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav.solid .lg{color:var(--ink)} nav.solid .lk a{color:var(--body)} nav.solid .lk a:hover{color:var(--ink)}
-nav.solid .nb{border-color:var(--ink);color:#fff;background:var(--ink)}
-@media(max-width:860px){nav .lk{display:none}}
+nav .lk a{font-size:14px;color:var(--body);white-space:nowrap;transition:color .2s}
+nav .lk a:hover{color:var(--ink)}
+nav .nb{font-size:13px;font-weight:500;padding:9px 16px;border-radius:100px;border:1px solid var(--ink);background:var(--ink);color:#fff;white-space:nowrap;
+  transition:background .2s,border-color .2s,box-shadow .2s,color .2s}
+nav .nb:hover{background:#F84464;border-color:#F84464;color:#fff;box-shadow:0 0 0 4px rgba(248,68,100,.16),0 8px 22px rgba(248,68,100,.5)}
+nav .hb{display:none;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(14,16,20,.06);cursor:pointer;place-items:center;padding:0;margin-left:6px;transition:background .2s}
+nav .hb span{position:relative;display:block;width:16px;height:1.6px;border-radius:2px;background:#0E1014;transition:background .2s}
+nav .hb span::before,nav .hb span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;border-radius:2px;background:#0E1014;transition:transform .25s ease,top .25s ease}
+nav .hb span::before{top:-5px}nav .hb span::after{top:5px}
+nav.open .hb span{background:transparent}
+nav.open .hb span::before{top:0;transform:rotate(45deg)}
+nav.open .hb span::after{top:0;transform:rotate(-45deg)}
+nav .mnav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;padding:10px;background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(14,16,20,.18),0 2px 6px rgba(14,16,20,.06);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+nav.open .mnav{opacity:1;transform:none}
+nav .mnav a{display:block;padding:14px 16px;border-radius:14px;font-size:16px;font-weight:500;color:#0E1014;transition:background .15s,color .15s}
+nav .mnav a:hover,nav .mnav a:active{background:#F4F6F9;color:#F84464}
+nav .mnav a.cta{margin-top:6px;text-align:center;background:#F84464;color:#fff;font-weight:600}
+nav .mnav a.cta:hover{background:#E23A58;color:#fff}
+@media(max-width:1060px){nav .lk{gap:14px}nav .lk a{font-size:13px}}
+@media(max-width:960px){nav .lk{display:none}nav .hb{display:grid}nav .mnav{display:flex}nav:not(.open) .mnav{pointer-events:none}}
+@media(max-width:600px){nav{top:16px;width:calc(100% - 32px)}nav .in{padding:0 6px 0 18px}nav .in>.nb{display:none}}
+@media(hover:none){nav .nb:hover{box-shadow:none;background:var(--ink);border-color:var(--ink)}}
 
 /* dusk */
 .dusk{position:relative;overflow:hidden;background:
@@ -213,18 +230,27 @@ footer .cr{margin-top:36px;font-size:14px;color:var(--body)}
 @media(prefers-reduced-motion:reduce){.note,.note.anim{transition:none}}
 .n-y0{background:#FFEE96}.n-y1{background:#FFF3B0}.n-y2{background:#FFE77E}
 .n-y0{background:#FFEE96}.n-y1{background:#FFF3B0}.n-y2{background:#FFE77E}
-#current .board{min-height:0;width:min(1120px,calc(100vw - 40px));margin-left:calc(50% - min(560px,50vw - 20px))}
+#current .board{min-height:0;width:min(1120px,calc(var(--vw,100vw) - 40px));margin-left:calc(50% - min(560px,var(--vw,100vw)/2 - 20px))}
 
-header.hero.heroimg{display:block;min-height:0;padding:0;margin-top:64px;background:#1a0510;overflow:hidden}
+header.hero.heroimg{display:block;min-height:0;padding:0;margin-top:0;background:#1a0510;overflow:hidden}
 header.hero.heroimg img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:cover}
 @media(max-width:700px){header.hero.heroimg img{height:72vh;aspect-ratio:auto;object-position:50% 40%}}
 
 .mk{margin:clamp(36px,5vw,56px) 0 0}
 .mk img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 1px 2px rgba(14,16,20,.05),0 18px 40px rgba(14,16,20,.10)}
-.mk-wide{width:min(1120px,calc(100vw - 40px));margin-left:calc(50% - min(560px,50vw - 20px))}
-.mk-pair{display:grid;grid-template-columns:.941fr 1.777fr;gap:16px;width:min(1120px,calc(100vw - 40px));margin-left:calc(50% - min(560px,50vw - 20px))}
+.mk-wide{width:min(1120px,calc(var(--vw,100vw) - 40px));margin-left:calc(50% - min(560px,var(--vw,100vw)/2 - 20px))}
+.mk-pair{display:grid;grid-template-columns:.941fr 1.777fr;gap:16px;width:min(1120px,calc(var(--vw,100vw) - 40px));margin-left:calc(50% - min(560px,var(--vw,100vw)/2 - 20px))}
 .mk-pair figure{margin:0}
 @media(max-width:700px){.mk img{border-radius:14px}.mk-pair{grid-template-columns:1fr;gap:12px}}
+
+@media(max-width:700px){
+  .meta{display:grid;grid-template-columns:1fr 1fr}
+  .meta div{min-width:0;padding:16px 14px 16px 0;border-left:0}
+  .meta div+div{padding-left:0;border-left:0}
+  .meta div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .meta div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+html{overflow-x:clip;scroll-padding-top:92px}
 </style>
 </head>
 <body>
@@ -1784,7 +1810,22 @@ document.addEventListener(&#x27;keydown&#x27;,_stopNudge,true);
 
 <script>
 const nav=document.getElementById('nav'), hero=document.getElementById('top');
-nav.classList.add('solid'); /* hero is a light photo now, so the nav stays solid */
+/* hamburger menu (from v2) */
+(function(){const inn=nav.querySelector('.in'); if(!inn||inn.querySelector('.hb'))return;
+  const hb=document.createElement('button'); hb.className='hb'; hb.type='button'; hb.setAttribute('aria-label','Open menu'); hb.setAttribute('aria-expanded','false'); hb.setAttribute('aria-controls','mnav'); hb.innerHTML='<span></span>';
+  const m=document.createElement('div'); m.className='mnav'; m.id='mnav';
+  inn.querySelectorAll('.lk a').forEach(a=>m.appendChild(a.cloneNode(true)));
+  const nb=inn.querySelector('.nb'); if(nb){const c=nb.cloneNode(true); c.className='cta'; m.appendChild(c);}
+  inn.appendChild(hb); inn.appendChild(m);
+  const set=o=>{nav.classList.toggle('open',o); hb.setAttribute('aria-expanded',o); hb.setAttribute('aria-label',o?'Close menu':'Open menu'); if(o) nav._y=scrollY;};
+  hb.addEventListener('click',e=>{e.stopPropagation(); set(!nav.classList.contains('open'));});
+  m.addEventListener('click',e=>{if(e.target.closest('a')) set(false);});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target)) set(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') set(false);});
+  addEventListener('scroll',()=>{if(nav.classList.contains('open')&&Math.abs(scrollY-(nav._y??scrollY))>40) set(false);},{passive:true});
+})();
+/* true viewport width without the scrollbar (Windows shows a classic scrollbar, so 100vw overflows) */
+(function(){const r=document.documentElement,f=()=>r.style.setProperty('--vw',r.clientWidth+'px');f();addEventListener('resize',f,{passive:true});})();
 </script>
 <script>
 /* sticky-note board */
