@@ -879,6 +879,13 @@ nav .lk a:hover,nav.solid .lk a:hover{background:#F84464;color:#fff;box-shadow:0
 .endlite .o:hover b,.endlite .o:hover p{color:#fff}
 .endlite .o:hover .ic{background:rgba(255,255,255,.22);color:#fff}
 @media(hover:none){.endlite .o:hover{background:#fff;transform:none;box-shadow:0 10px 30px rgba(40,36,90,.07),0 2px 6px rgba(40,36,90,.04)}.endlite .o:hover b{color:inherit}.endlite .o:hover p{color:var(--body)}.endlite .o:hover .ic{background:#FDECEF;color:#DC354B}}
+/* nav: glow belongs on the Try the prototype button, links back to plain hover */
+nav .lk{gap:20px}
+nav .lk a{padding:0;border-radius:0;box-shadow:none}
+nav .lk a:hover{background:none;color:#fff;box-shadow:none}
+nav.solid .lk a:hover{background:none;color:var(--ink);box-shadow:none}
+nav .nb{transition:background .2s,border-color .2s,box-shadow .2s,color .2s}
+nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:#fff;box-shadow:0 0 0 4px rgba(248,68,100,.16),0 8px 22px rgba(248,68,100,.5)}
 </style>
 </head>
 <body>
