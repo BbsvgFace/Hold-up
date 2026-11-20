@@ -134,7 +134,7 @@ ul.bl li i{font-style:normal;flex:none;width:22px;color:var(--ink);font-size:13p
 @media(max-width:800px){.slab{grid-template-columns:1fr}.slab .shot{padding:26px 22px 0;background:transparent}}
 
 /* edge cases */
-.edge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.edge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.edge .e:last-child:nth-child(odd){grid-column:1/-1}
 .edge .e{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 19px}
 .edge .e h4{margin-bottom:9px;font-size:16px;line-height:1.38}
 .edge .e p{font-size:15px;line-height:1.6;color:var(--body)}
@@ -1660,7 +1660,6 @@ document.addEventListener(&#x27;keydown&#x27;,_stopNudge,true);
   <div class="edge">
     <div class="e"><h4>When payment is incomplete</h4><p>Held seats are released at the deadline, and the convenience fees paid for them are not refunded. The organiser's fully paid tickets remain unaffected.</p></div>
     <div class="e"><h4>A friend doesn't respond, and the organiser wants to cover their seat</h4><p>The organiser can pay the ticket price from the pending ticket. The convenience fee was already paid when the seat was held.</p></div>
-    <div class="e"><h4>A friend pays close to the deadline</h4><p>The payment link remains available until the countdown expires. Once the deadline passes, the link expires along with the held seat.</p></div>
     <div class="e"><h4>Someone tries to reserve too many seats</h4><p>Convenience fees paid for held seats are non-refundable, and at least one seat must be paid for in full. This prevents users from blocking an entire row for the cost of a few fees.</p></div>
     <div class="e"><h4>A friend doesn't have a BookMyShow account</h4><p>They receive a payment link that takes them directly to the payment flow, without requiring an app installation.</p></div>
     <div class="e"><h4>The show gets cancelled</h4><p>Everyone is refunded in full, including the convenience fees paid to hold seats. Payment links stop working, and any friend who already paid gets their money back too.</p></div>
