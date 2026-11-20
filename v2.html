@@ -1082,6 +1082,12 @@ nav .mnav a.cta:hover{background:#E23A58;color:#fff}
 .v2time b{color:#0E1014;font-weight:600}
 .fsbtn{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:10px 18px;border-radius:100px;background:#0E1014;color:#fff;font:500 13.5px/1 Inter,sans-serif;transition:background .2s,box-shadow .2s,transform .2s}
 .fsbtn:hover{background:#F84464;box-shadow:0 0 0 4px rgba(248,68,100,.14),0 8px 22px rgba(248,68,100,.45);transform:translateY(-1px)}
+.trl{margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.trr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(26px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.trd h3{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:500;font-size:clamp(18px,1.6vw,21px);line-height:1.35;color:#0E1014;margin:0 0 12px}
+.trd p,.trt p{font-size:clamp(15px,1.25vw,17px);line-height:1.75;color:var(--body);margin:0}
+.trt span{display:block;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0E1014;margin-bottom:10px}
+@media(max-width:760px){.trr{grid-template-columns:1fr;gap:16px;align-items:start}}
 </style>
 </head>
 <body>
@@ -1260,11 +1266,11 @@ nav .mnav a.cta:hover{background:#E23A58;color:#fff}
   <span class="eyebrow kick">Design trade-offs</span>
   <h2>Hold up needs to be useful for users without creating booking risks for BookMyShow.</h2>
   <p class="v2intro">Four decisions shaped the final experience.</p>
-  <div class="v2cards c2 trade2">
-    <div class="v2c rv"><i>1</i><b>A paid deposit instead of a free hold</b><p>A free hold would make it easy to block seats without any commitment. A deposit introduces accountability and discourages users from reserving seats they don't intend to use.</p><div class="to"><span>Trade-off</span>The deposit adds friction at the point of booking.</div></div>
-    <div class="v2c rv"><i>2</i><b>The deposit is deducted from the ticket price</b><p>The ₹80 is an advance payment, not an additional fee. When a friend completes payment, the deposit is adjusted against their ticket.</p><div class="to"><span>Trade-off</span>BookMyShow doesn't earn additional revenue from deposits on successfully completed bookings. The intended benefit is recovering bookings that might otherwise be abandoned.</div></div>
-    <div class="v2c rv"><i>3</i><b>Seats are released four hours before the show</b><p>This gives friends a reasonable window to complete payment while allowing BookMyShow time to return unpaid seats to inventory.</p><div class="to"><span>Trade-off</span>Seats released close to the show may be harder to resell.</div></div>
-    <div class="v2c rv"><i>4</i><b>At least one seat must be paid for in full</b><p>This ensures every booking has a genuine financial commitment and prevents users from holding an entire group of seats through deposits alone.</p><div class="to"><span>Trade-off</span>Groups where nobody is ready to pay upfront cannot use Hold up.</div></div>
+  <div class="trl">
+    <div class="trr rv"><div class="trd"><h3>1. A paid deposit instead of a free hold</h3><p>A free hold would make it easy to block seats without any commitment. A deposit introduces accountability and discourages users from reserving seats they don't intend to use.</p></div><div class="trt"><span>Trade-off</span><p>The deposit adds friction at the point of booking.</p></div></div>
+    <div class="trr rv"><div class="trd"><h3>2. The deposit is deducted from the ticket price</h3><p>The ₹80 is an advance payment, not an additional fee. When a friend completes payment, the deposit is adjusted against their ticket.</p></div><div class="trt"><span>Trade-off</span><p>BookMyShow doesn't earn additional revenue from deposits on successfully completed bookings. The intended benefit is recovering bookings that might otherwise be abandoned.</p></div></div>
+    <div class="trr rv"><div class="trd"><h3>3. Seats are released four hours before the show</h3><p>This gives friends a reasonable window to complete payment while allowing BookMyShow time to return unpaid seats to inventory.</p></div><div class="trt"><span>Trade-off</span><p>Seats released close to the show may be harder to resell.</p></div></div>
+    <div class="trr rv"><div class="trd"><h3>4. At least one seat must be paid for in full</h3><p>This ensures every booking has a genuine financial commitment and prevents users from holding an entire group of seats through deposits alone.</p></div><div class="trt"><span>Trade-off</span><p>Groups where nobody is ready to pay upfront cannot use Hold up.</p></div></div>
   </div>
 </div></section>
 
