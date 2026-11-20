@@ -435,10 +435,10 @@ img{display:block}
 .tkhead{flex:none;display:flex;align-items:center;justify-content:center;position:relative;padding:12px 16px;color:#fff;font-size:15px;letter-spacing:.6px;gap:8px}
 .xbtn{position:absolute;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--ease)}
 .xbtn:active{transform:scale(.9)}
-.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 32px 6px;align-items:flex-start;scroll-behavior:smooth;cursor:grab;user-select:none;touch-action:pan-x pan-y}
+.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 32px 6px;align-items:flex-start;scroll-behavior:smooth;cursor:grab;user-select:none;touch-action:pan-y}
 .carousel.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .carousel .gt{transition:transform .28s var(--ease),opacity .28s var(--ease)}
-.carousel .gt.side{transform:scale(.94);opacity:.8;cursor:pointer}
+.carousel .gt.peek{transform:scale(.94);opacity:.8;cursor:pointer}
 .wdots i{cursor:pointer}
 .tkcount{text-align:center;color:rgba(255,255,255,.75);font-size:12px;margin-top:-4px}
 .carousel::-webkit-scrollbar{display:none}
@@ -1181,15 +1181,24 @@ function renderTickets(){
 const STEP=308;
 function goTicket(car,i,n){i=Math.max(0,Math.min(n-1,i));car.scrollTo({left:i*STEP,behavior:"smooth"});}
 function setupCarousel(car,dots,n){
-  const sync=()=>{const i=Math.round(car.scrollLeft/STEP);[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));[...car.children].forEach((c,j)=>c.classList.toggle("side",j!==i));const lab=$("#tkcount");if(lab)lab.textContent=`Ticket ${i+1} of ${n} · swipe to see the rest`;};
+  const sync=()=>{const i=Math.round(car.scrollLeft/STEP);[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));[...car.children].forEach((c,j)=>c.classList.toggle("peek",j!==i));const lab=$("#tkcount");if(lab)lab.textContent=`Ticket ${i+1} of ${n} · swipe to see the rest`;};
   car.onscroll=sync; sync();
   [...dots.children].forEach((d,j)=>d.onclick=()=>goTicket(car,j,n));
   if(car._drag) return; car._drag=true;
+  /* touch: own the horizontal swipe so it works inside the embedded, scaled phone on every browser */
+  let tx=0,ty=0,tb=0,tl=0,tmove=false,tlock=null;
+  car.addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tl=car.scrollLeft;tb=Math.round(tl/STEP);tmove=false;tlock=null;car.classList.add("drag");},{passive:true});
+  car.addEventListener("touchmove",e=>{const t=e.touches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+    if(tlock===null&&(Math.abs(dx)>6||Math.abs(dy)>6))tlock=Math.abs(dx)>Math.abs(dy)?"x":"y";
+    if(tlock==="x"){e.preventDefault();tmove=true;car.scrollLeft=tl-dx;}},{passive:false});
+  car.addEventListener("touchend",e=>{car.classList.remove("drag");if(tlock!=="x")return;const dx=e.changedTouches[0].clientX-tx;
+    goTicket(car,Math.abs(dx)>40?tb+(dx<0?1:-1):tb,car.children.length);});
+  car.addEventListener("touchcancel",()=>{car.classList.remove("drag");if(tlock==="x")goTicket(car,tb,car.children.length);});
   let down=false,x0=0,l0=0,moved=false;
   car.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.target.closest("button"))return;down=true;moved=false;x0=e.clientX;l0=car.scrollLeft;car.classList.add("drag");});
   window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;car.scrollLeft=l0-dx;});
   window.addEventListener("pointerup",e=>{if(!down)return;down=false;car.classList.remove("drag");const dx=e.clientX-x0,base=Math.round(l0/STEP);const nn=car.children.length;goTicket(car,Math.abs(dx)>40?base+(dx<0?1:-1):Math.round(car.scrollLeft/STEP),nn);});
-  car.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;return;}const c=e.target.closest(".gt.side");if(c&&!e.target.closest("button")){e.stopPropagation();goTicket(car,[...car.children].indexOf(c),car.children.length);}},true);
+  car.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;return;}const c=e.target.closest(".gt.peek");if(c&&!e.target.closest("button")){e.stopPropagation();goTicket(car,[...car.children].indexOf(c),car.children.length);}},true);
 }
 let cdT; function startCountdown(){clearInterval(cdT);let s=HOLD_SECS;cdT=setInterval(()=>{s--;const h=String(s/3600|0).padStart(2,"0"),m=String(s%3600/60|0).padStart(2,"0"),x=String(s%60).padStart(2,"0");$$("[data-cd]").forEach(e=>e.textContent=`${h}:${m}:${x}`);},1000);}
 $("#tk-x").onclick=()=>{state.returning=true;stack=[];show("home","fade");};
@@ -1318,5 +1327,37 @@ function hydrate(){$$("[data-ic]").forEach(e=>{if(!e.firstChild)e.innerHTML=ICON
 hydrate(); buildCounts(); buildMap(); updateSide(); splashTimer();
 </script>
 <p class="disc">Design concept · not affiliated with BookMyShow</p>
+<style>
+/* ---- focus mode: prototype.html?focus — the app fills the screen, 1:1 on phones ---- */
+html.focus,html.focus body{height:100%!important;background:#0b0b0e!important}
+html.focus body{display:flex!important;align-items:center!important;justify-content:center!important;height:100vh!important;height:100dvh!important;min-height:0!important;padding:0!important;overflow:hidden!important;overscroll-behavior:none}
+html.focus .device{flex:none;transform:scale(var(--fs-s,1));transform-origin:center center}
+html.focus .phone{border-radius:var(--fs-r,0px)}
+html.focus .cam{display:none}
+.fbar{display:none}
+html.focus .fbar{display:flex;position:fixed;z-index:100;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);gap:4px;align-items:center;padding:4px;border-radius:100px;background:rgba(20,20,26,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.25);font-family:var(--fs)}
+.fbar button,.fbar a{border:0;background:transparent;color:#d9d9e3;font:600 12px/1 var(--fs);padding:8px 12px;border-radius:100px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+.fbar button.on{background:#F84464;color:#fff}
+.fbar a{color:#fff;padding:8px 10px}
+.fbar a:hover{background:rgba(255,255,255,.12)}
+html.focus.wide .fbar{top:16px}
+</style>
+<div class="fbar" role="toolbar" aria-label="Prototype controls"><button data-ff="org" class="on">Organiser</button><button data-ff="fr">Friend</button><a id="fexit" href="./#proto" aria-label="Exit full screen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+<script>
+(function(){
+  const q=new URLSearchParams(location.search); if(!q.has("focus"))return;
+  const H=document.documentElement; H.classList.add("focus");
+  const back=q.get("back"); if(back&&/^[\w.\-\/#]+$/.test(back))document.getElementById("fexit").href=back;
+  const fit=()=>{const w=innerWidth,h=innerHeight,s=Math.min(w/360,h/800);
+    H.style.setProperty("--fs-s",s);
+    const fills=(w-360*s)<24&&(h-800*s)<24; H.style.setProperty("--fs-r",fills?"0px":"28px");
+    H.classList.toggle("wide",!fills);};
+  document.getElementById("fexit").addEventListener("click",e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+  fit(); addEventListener("resize",fit); addEventListener("orientationchange",()=>setTimeout(fit,200));
+  const bs=[...document.querySelectorAll(".fbar [data-ff]")];
+  bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.classList.toggle("on",x===b));startFlow(b.dataset.ff);}));
+  if(q.get("flow")==="fr"){bs[1].click();}
+})();
+</script>
 </body>
 </html>
