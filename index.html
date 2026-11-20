@@ -843,6 +843,26 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
 .tested .tl-lab{display:block;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#F84464;margin-bottom:14px}
 .tested .tl-big{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:300;font-variation-settings:"slnt" -10;font-size:clamp(26px,3.4vw,40px);line-height:1.2;color:#0E1014;margin:0}
 .tested .tl-sub{font-size:15.5px;line-height:1.7;color:var(--body);margin:16px auto 0;max-width:56ch;text-align:left}
+/* sticky-note board (secondary research) */
+.board{position:relative;margin-top:clamp(28px,4vw,44px);background-color:#fff;background-image:radial-gradient(rgba(14,16,20,.13) 1px,transparent 1.2px);background-size:22px 22px;border:1px solid var(--line);border-radius:24px;min-height:520px;overflow:hidden;box-shadow:0 1px 2px rgba(14,16,20,.04),0 12px 32px rgba(14,16,20,.05)}
+.bd-ui{position:absolute;top:14px;left:18px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1;pointer-events:none}
+.bd-hint{font-size:12.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.bd-hint::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20'/%3E%3C/svg%3E") center/contain no-repeat}
+.bd-rs{pointer-events:auto;font:500 12.5px/1 Inter,sans-serif;color:#0E1014;background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 14px;cursor:pointer;transition:border-color .15s,color .15s}
+.bd-rs:hover{border-color:#F84464;color:#F84464}
+.note{position:absolute;left:0;top:0;width:240px;padding:26px 20px 20px;border-radius:4px 4px 18px 4px;transform:rotate(var(--r,0deg));box-shadow:0 1px 1px rgba(14,16,20,.06),0 8px 18px -6px rgba(14,16,20,.18);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;transition:transform .18s ease,box-shadow .18s ease;outline:none}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:20px;margin-left:-36px;background:rgba(255,255,255,.55);border:1px solid rgba(14,16,20,.06);transform:rotate(calc(var(--r,0deg) * -1.4));box-shadow:0 1px 2px rgba(14,16,20,.05)}
+.note:hover{box-shadow:0 1px 1px rgba(14,16,20,.06),0 14px 26px -8px rgba(14,16,20,.24)}
+.note:focus-visible{box-shadow:0 0 0 3px rgba(248,68,100,.45),0 8px 18px -6px rgba(14,16,20,.18)}
+.note.lift{cursor:grabbing;transform:rotate(0deg) scale(1.04);box-shadow:0 2px 4px rgba(14,16,20,.08),0 26px 40px -12px rgba(14,16,20,.32);transition:transform .12s ease,box-shadow .12s ease}
+.note.anim{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),transform .18s ease}
+.note .k{display:block;font-family:"Google Sans Flex","Inter",sans-serif;font-weight:400;font-size:30px;letter-spacing:-.02em;line-height:1.05;color:#0E1014}
+.note b{display:block;font-size:14.5px;line-height:1.4;margin:8px 0 6px;color:#0E1014;font-weight:600}
+.note p{font-size:13.5px;line-height:1.5;color:rgba(14,16,20,.72);margin:0}
+.note .tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(14,16,20,.78);background:rgba(255,255,255,.6);border-radius:100px;padding:4px 9px}
+.n-y{background:#FFF0A6}.n-p{background:#FFD5DD}.n-b{background:#D3E6FF}.n-g{background:#D4F1DA}.n-o{background:#FFDFC0}.n-l{background:#E5DBFF}
+@media(hover:none){.note:hover{box-shadow:0 1px 1px rgba(14,16,20,.06),0 8px 18px -6px rgba(14,16,20,.18)}}
+@media(prefers-reduced-motion:reduce){.note,.note.anim{transition:none}}
 </style>
 </head>
 <body>
@@ -1119,15 +1139,16 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
 <section class="sec alt" id="secondary"><div class="w">
   <span class="eyebrow kick">Secondary research</span>
   <h2>What does the internet say <span class="dim">about BookMyShow?</span></h2>
-  <div class="facts">
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><span class="k">0%</span><b>of reviews ask for split payment</b><p>Seats are lost before checkout, where reviews can't see it.</p><span class="tag">The pain is the seats</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span class="k">38%</span><b>of complaints are about support</b><p>Refunds next at 26%. Every unclear state becomes a ticket.</p><span class="tag">Keep states obvious</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><span class="k">4.7 vs 1.3</span><b>app-store vs complaint-site ratings</b><p>The anger comes after money moves.</p><span class="tag">Get money right</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="k">₹46</span><b>fee on a ₹280 seat</b><p>16.4% of the ticket. An unsold held seat loses it.</p><span class="tag">No free holds</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="k">8% → 3.7%</span><b>no-shows once a deposit is taken</b><p>Restaurants on Tock; prepaid fell to 0.89%.</p><span class="tag">Deposits work</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0M14 10h4M14 13.5h3"/></svg></span><span class="k">&lt;5%</span><b>resale with verified buyers</b><p>Down from 20–30% when tickets are tied to real people.</p><span class="tag">Identity beats limits</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="8" height="7" rx="2"/><rect x="13" y="13" width="8" height="7" rx="2"/></svg></span><span class="k">49</span><b>accounts one broker used</b><p>To beat a 6-ticket cap (FTC). Caps alone don't stop scalpers.</p><span class="tag">Verify the person</span></div>
-    <div class="fact rv"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5Z"/></svg></span><span class="k">48 h</span><b>Festicket's “Pay with Friends” window</b><p>The lead holds; an unpaid share costs a deposit. Too long for movies.</p><span class="tag">Precedent exists</span></div>
+  <div class="board rv" id="board">
+    <div class="bd-ui"><span class="bd-hint">Drag the notes around</span><button class="bd-rs" type="button">Tidy up</button></div>
+    <div class="note n-y" style="--r:-2.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">0%</span><b>of reviews ask for split payment</b><p>Seats are lost before checkout, where reviews can't see it.</p><span class="tag">The pain is the seats</span></div>
+    <div class="note n-p" style="--r:1.6deg" tabindex="0" aria-roledescription="movable note"><span class="k">38%</span><b>of complaints are about support</b><p>Refunds next at 26%. Every unclear state becomes a ticket.</p><span class="tag">Keep states obvious</span></div>
+    <div class="note n-b" style="--r:-1.1deg" tabindex="0" aria-roledescription="movable note"><span class="k">4.7 vs 1.3</span><b>app-store vs complaint-site ratings</b><p>The anger comes after money moves.</p><span class="tag">Get money right</span></div>
+    <div class="note n-g" style="--r:2.4deg" tabindex="0" aria-roledescription="movable note"><span class="k">₹46</span><b>fee on a ₹280 seat</b><p>16.4% of the ticket. An unsold held seat loses it.</p><span class="tag">No free holds</span></div>
+    <div class="note n-o" style="--r:1.2deg" tabindex="0" aria-roledescription="movable note"><span class="k">8% → 3.7%</span><b>no-shows once a deposit is taken</b><p>Restaurants on Tock; prepaid fell to 0.89%.</p><span class="tag">Deposits work</span></div>
+    <div class="note n-l" style="--r:-2deg" tabindex="0" aria-roledescription="movable note"><span class="k">&lt;5%</span><b>resale with verified buyers</b><p>Down from 20–30% when tickets are tied to real people.</p><span class="tag">Identity beats limits</span></div>
+    <div class="note n-y" style="--r:2deg" tabindex="0" aria-roledescription="movable note"><span class="k">49</span><b>accounts one broker used</b><p>To beat a 6-ticket cap (FTC). Caps alone don't stop scalpers.</p><span class="tag">Verify the person</span></div>
+    <div class="note n-b" style="--r:-1.4deg" tabindex="0" aria-roledescription="movable note"><span class="k">48 h</span><b>Festicket's “Pay with Friends” window</b><p>The lead holds; an unpaid share costs a deposit. Too long for movies.</p><span class="tag">Precedent exists</span></div>
   </div>
   <p class="src">Sources: 39 hand-coded reviews from the <a href="https://apps.apple.com/in/app/id405894842" target="_blank" rel="noopener">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.bt.bms" target="_blank" rel="noopener">Google Play</a>, <a href="https://www.trustpilot.com/review/www.bookmyshow.com" target="_blank" rel="noopener">Trustpilot</a> and <a href="https://www.mouthshut.com/" target="_blank" rel="noopener">MouthShut</a>, ratings checked 19 Nov 2026; <a href="https://medium.com/@nickkokonas/fake-reservations-are-just-an-ot-appetizer-e5b143fb751a" target="_blank" rel="noopener">Tock no-show data, 2017</a> (vendor-reported); <a href="https://www.nbcnews.com/pop-culture/ticketmaster-says-verified-fan-registration-doesnt-measure-fandom-fans-rcna81187" target="_blank" rel="noopener">Ticketmaster Verified Fan</a>; <a href="https://www.ftc.gov/node/297636" target="_blank" rel="noopener">FTC v. Key Investment Group</a>; <a href="https://techcrunch.com/2019/09/18/with-a-little-help-from-my-friends/amp/" target="_blank" rel="noopener">Festicket “Pay with Friends”</a>.</p>
 </div></section>
@@ -1415,6 +1436,56 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 /* side scroll */
 const hs=document.getElementById('hs');
 document.querySelectorAll('.hs-nav button').forEach(b=>b.onclick=()=>{const c=hs.querySelector('.card');hs.scrollBy({left:(+b.dataset.d)*(c.offsetWidth+18),behavior:'smooth'});});
+/* sticky-note board */
+(function(){
+  const bd=document.getElementById('board'); if(!bd)return;
+  const notes=[...bd.querySelectorAll('.note')], touch=matchMedia('(hover:none)').matches;
+  if(touch)bd.querySelector('.bd-hint').textContent='Press and hold a note to move it';
+  let z=10, lastW=0;
+  const J=[[-6,4],[8,-6],[-4,10],[6,0],[4,-4],[-8,6],[2,8],[-2,-6]];
+  function layout(anim){
+    const W=bd.clientWidth; if(!W)return; lastW=W;
+    const pad=W<600?16:28, top=W<600?58:66, gap=W<600?22:30;
+    const cols=W>=1000?4:W>=680?3:W>=440?2:1;
+    const nw=cols===1?Math.min(290,W-pad*2-30):Math.min(256,(W-pad*2-gap*(cols-1))/cols);
+    const tw=cols*nw+gap*(cols-1), x0=(W-tw)/2;
+    notes.forEach(n=>{n.style.width=nw+'px';n.classList.toggle('anim',!!anim);});
+    let y=top;
+    for(let i=0;i<notes.length;i+=cols){
+      const row=notes.slice(i,i+cols); let h=0;
+      row.forEach((n,j)=>{const k=i+j, jx=cols===1?(k%2?14:-14):J[k%8][0], jy=J[k%8][1];
+        n.style.left=Math.max(4,x0+j*(nw+gap)+jx)+'px'; n.style.top=(y+jy)+'px'; h=Math.max(h,n.offsetHeight);});
+      y+=h+gap;
+    }
+    bd.style.height=(y-gap+pad+10)+'px';
+    notes.forEach(n=>n.style.zIndex='');
+    if(anim)setTimeout(()=>notes.forEach(n=>n.classList.remove('anim')),500);
+  }
+  const clampPos=(n,x,y)=>[Math.max(0,Math.min(bd.clientWidth-n.offsetWidth,x)),Math.max(0,Math.min(bd.clientHeight-n.offsetHeight,y))];
+  let cur=null, ox=0, oy=0;
+  const start=(n,cx,cy)=>{const r=bd.getBoundingClientRect(); cur=n; ox=cx-r.left-n.offsetLeft; oy=cy-r.top-n.offsetTop; n.classList.remove('anim'); n.classList.add('lift'); n.style.zIndex=++z;};
+  const move=(cx,cy)=>{if(!cur)return; const r=bd.getBoundingClientRect(); const [x,y]=clampPos(cur,cx-r.left-ox,cy-r.top-oy); cur.style.left=x+'px'; cur.style.top=y+'px';};
+  const end=()=>{if(cur)cur.classList.remove('lift'); cur=null;};
+  notes.forEach(n=>{
+    n.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return; e.preventDefault(); n.setPointerCapture(e.pointerId); start(n,e.clientX,e.clientY);});
+    n.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&cur===n)move(e.clientX,e.clientY);});
+    n.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')end();});
+    n.addEventListener('lostpointercapture',e=>{if(e.pointerType!=='touch')end();});
+    let t=null, sx=0, sy=0;
+    n.addEventListener('touchstart',e=>{const p=e.touches[0]; sx=p.clientX; sy=p.clientY; clearTimeout(t);
+      t=setTimeout(()=>{start(n,sx,sy); if(navigator.vibrate)navigator.vibrate(8);},260);},{passive:true});
+    n.addEventListener('touchmove',e=>{const p=e.touches[0];
+      if(cur===n){e.preventDefault(); move(p.clientX,p.clientY);} else if(Math.hypot(p.clientX-sx,p.clientY-sy)>8)clearTimeout(t);},{passive:false});
+    const tend=()=>{clearTimeout(t); if(cur===n)end();};
+    n.addEventListener('touchend',tend); n.addEventListener('touchcancel',tend);
+    n.addEventListener('contextmenu',e=>{if(touch)e.preventDefault();});
+    n.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key]; if(!d)return; e.preventDefault();
+      n.style.zIndex=++z; const [x,y]=clampPos(n,n.offsetLeft+d[0],n.offsetTop+d[1]); n.style.left=x+'px'; n.style.top=y+'px';});
+  });
+  bd.querySelector('.bd-rs').addEventListener('click',()=>layout(true));
+  new ResizeObserver(()=>{if(Math.abs(bd.clientWidth-lastW)>2)layout(false);}).observe(bd);
+  layout(false); if(document.fonts)document.fonts.ready.then(()=>layout(false));
+})();
 </script>
 </body>
 </html>
