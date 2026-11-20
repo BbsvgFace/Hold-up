@@ -1669,7 +1669,7 @@ document.addEventListener(&#x27;keydown&#x27;,_stopNudge,true);
 <section class="sec alt" id="tradeoffs"><div class="w">
   <span class="eyebrow"><span class="n">08</span>Design trade-offs</span>
   <h2>The feature needs to be useful for users <span class="g">without creating booking risks for BookMyShow.</span></h2>
-  <p class="b">Four decisions shaped the final experience.</p>
+  <p class="b">Three decisions shaped the final experience.</p>
   <div class="to">
     <div class="r">
       <div><h4>1. A paid hold instead of a free hold</h4>
@@ -1677,17 +1677,12 @@ document.addEventListener(&#x27;keydown&#x27;,_stopNudge,true);
       <div class="cost"><span>Trade-off</span>Paying for a hold adds friction at the point of booking.</div>
     </div>
     <div class="r">
-      <div><h4>2. The hold is paid for with the convenience fee</h4>
-        <p class="why">Holding a seat costs its convenience fee, which BookMyShow already charges on every ticket. It is paid earlier, not added on top. When a friend completes payment, they pay only the ticket price.</p></div>
-      <div class="cost"><span>Trade-off</span>BookMyShow doesn't earn any extra revenue from holds. It collects the same fee it always does, just earlier. The intended benefit is recovering bookings that might otherwise be abandoned.</div>
-    </div>
-    <div class="r">
-      <div><h4>3. Seats are released four hours before the show</h4>
+      <div><h4>2. Seats are released four hours before the show</h4>
         <p class="why">This gives friends a reasonable window to complete payment while allowing BookMyShow time to return unpaid seats to inventory.</p></div>
       <div class="cost"><span>Trade-off</span>Seats released close to the show may be harder to resell.</div>
     </div>
     <div class="r">
-      <div><h4>4. At least one seat must be paid for in full</h4>
+      <div><h4>3. At least one seat must be paid for in full</h4>
         <p class="why">This ensures every booking has a genuine financial commitment and prevents users from holding an entire group of seats by paying convenience fees alone.</p></div>
       <div class="cost"><span>Trade-off</span>Groups where nobody is ready to pay upfront cannot use this feature.</div>
     </div>
