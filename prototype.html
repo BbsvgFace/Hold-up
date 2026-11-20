@@ -1137,7 +1137,7 @@ function syncToggle(){
   tg.querySelectorAll("button").forEach(b=>{const on=b.dataset.m===state.mode;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);if(b.dataset.m==="group")b.classList.toggle("dis",!holdOk);});
   requestAnimationFrame(()=>{const a=tg.querySelector("button.on"),th=tg.querySelector(".thumb");if(a){th.style.left=a.offsetLeft+"px";th.style.width=a.offsetWidth+"px";}});
 }
-function countUp(el,from,to){const t0=performance.now(),d=320;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=inr(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+function countUp(el,from,to){const t0=performance.now(),d=320;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/d)),e=1-Math.pow(1-k,3);el.textContent=inr(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 $("#modetg").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b||b.dataset.m===state.mode) return;
   if(b.dataset.m==="group"&&!(HOLD_OK&&state.seats>1)){toast(state.seats<2?"Holding needs 2 or more seats":"Holding isn’t available this close to showtime");return;}
