@@ -812,6 +812,25 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
 .ns small{color:rgba(255,255,255,.85)}
 .ns h3{color:#fff!important}
 .ns p{color:rgba(255,255,255,.9)}
+/* findings: person icons instead of dots */
+.find .ppl{display:flex;gap:4px;margin-bottom:14px}
+.find .ppl span,.pkey span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%}
+.find .ppl svg,.pkey svg{width:16px;height:16px;fill:currentColor}
+.find .ppl .y,.pkey .y{background:#FDECEF;color:#F84464}
+.find .ppl .h,.pkey .h{background:#FDF3F5;color:#F7A9B5}
+.find .ppl .n,.pkey .n{background:#F1F2F5;color:#C9CED8}
+.find .k em{font-style:normal;font-family:var(--F);font-size:13px;font-weight:500;color:var(--body);letter-spacing:0;margin-left:2px}
+.find p{margin-top:2px}
+.pkey{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;margin-top:14px;font-size:12.5px;color:var(--body)}
+.pkey span{width:20px;height:20px;margin-left:8px}
+.pkey svg{width:12px;height:12px}
+/* screen strip: 2 + 2 + 1 centred layout */
+.strip5{display:grid!important;grid-template-columns:repeat(2,minmax(0,250px));justify-content:center;column-gap:clamp(48px,11vw,150px);row-gap:clamp(48px,6vw,84px);overflow:visible!important;padding-bottom:0!important;margin-top:clamp(56px,6vw,88px)}
+.strip5 figure{width:auto!important;flex:initial!important}
+.strip5 figure:nth-child(5){grid-column:1 / -1;justify-self:center;width:min(250px,100%)!important}
+.strip5 img,.strip5 video{max-width:250px;width:100%}
+.strip5 figcaption{margin-top:16px}
+@media(max-width:560px){.strip5{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:36px}.strip5 figure:nth-child(5){width:calc(50% - 10px)!important}}
 </style>
 </head>
 <body>
@@ -1057,11 +1076,12 @@ header.hero.banner{width:auto;aspect-ratio:auto;height:clamp(420px,calc((100vw -
     <div class="person rv"><h4>Diganta, 26</h4><span class="role">Organiser</span><dl><dt>Group</dt><dd>Varies</dd><dt>How</dt><dd>Polls first, then books the best block</dd></dl></div>
   </div>
   <div class="find">
-    <div class="f rv"><div class="dots"><i></i><i></i><i></i><i></i></div><span class="k">4 of 4</span><b>Book first, collect later</b><p>Every booker paid for the group, then collected outside BookMyShow.</p></div>
-    <div class="f rv"><div class="dots"><i></i><i></i><i></i><i class="h"></i></div><span class="k">3–4 of 4</span><b>Lost good seats waiting</b><p>“Good” means centre, not too close, together.</p></div>
-    <div class="f rv"><div class="dots"><i></i><i></i><i></i><i class="n"></i></div><span class="k">3 of 3</span><b>Asking for money isn't awkward</b><p>Repaid in 1–3 days. The pain is uncertainty.</p></div>
-    <div class="f rv"><div class="dots"><i></i><i></i><i class="n"></i><i class="n"></i></div><span class="k">2 of 2</span><b>A paid hold is welcome</b><p>Both raised hoarding without being asked.</p></div>
+    <div class="f rv"><div class="ppl" role="img" aria-label="4 of 4 interviewees"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">4 of 4 <em>interviewees</em></span><b>Book first, collect later</b><p>Whoever booked paid for the whole group, then collected later on GPay, Splitwise or UPI, outside BookMyShow.</p></div>
+    <div class="f rv"><div class="ppl" role="img" aria-label="3 said so clearly, 1 partly"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">3–4 of 4 <em>interviewees</em></span><b>Lost good seats waiting</b><p>Three lost a good block while friends decided; a fourth came close. “Good” means centre, not too close, all together.</p></div>
+    <div class="f rv"><div class="ppl" role="img" aria-label="3 of the 3 asked; 1 not asked"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">3 of 3 <em>asked</em></span><b>Asking for money back isn’t awkward</b><p>Reminding friends to pay felt normal to everyone asked, and money came back in 1–3 days. The real stress is not knowing who will turn up.</p></div>
+    <div class="f rv"><div class="ppl" role="img" aria-label="2 of the 2 shown the idea; 2 not shown"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span></div><span class="k">2 of 2 <em>shown the idea</em></span><b>A paid hold is welcome</b><p>Both people shown the idea would pay a small deposit to hold seats, and both worried about hoarding without being prompted.</p></div>
   </div>
+  <p class="pkey"><span class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span> said so <span class="h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span> partly <span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg></span> not asked about it</p>
   <div class="satur rv">
     <div class="bars"><div style="height:100%"><span>18</span><em>#1</em></div><div style="height:22%"><span>4</span><em>#2</em></div><div style="height:11%"><span>2</span><em>#3</em></div><div style="height:6%"><span>1</span><em>#4</em></div></div>
     <p><b>New traits per interview fell 18 → 4 → 2 → 1.</b> Close to saturation on how groups book and pay today. Less so on the organiser's view, since only one of the four fronts money on Rohan's scale.</p>
