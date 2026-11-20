@@ -897,6 +897,33 @@ nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:
 .note p{font-size:13.5px}
 .sec h2 b.em{font-weight:600}
 #past h2 b.em{font-weight:600!important;color:#0E1014}
+/* eureka + breaking chain */
+.eureka{text-align:center;max-width:860px;margin:0 auto clamp(72px,8vw,120px)}
+.eureka .eyebrow{display:flex;justify-content:center}
+.eu-line{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:300;font-size:clamp(22px,2.6vw,32px);line-height:1.3;color:#0E1014;margin:14px auto 0;max-width:30ch}
+.eu-punch{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:600;font-size:clamp(24px,2.8vw,34px);line-height:1.2;color:#0E1014;margin:14px 0 0;transition:color .35s}
+.chainwrap{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,18px);margin:clamp(28px,4vw,44px) auto 0;padding:14px 18px;width:fit-content;max-width:100%;cursor:pointer;border-radius:20px;outline:none;-webkit-tap-highlight-color:transparent}
+.chainwrap:focus-visible{box-shadow:0 0 0 3px rgba(248,68,100,.4)}
+.chainwrap .chain{width:clamp(200px,40vw,380px);height:auto;overflow:visible;flex:none}
+.cw-l,.cw-r{font-family:"Google Sans Flex","Inter",sans-serif;font-size:clamp(13px,1.4vw,16px);font-weight:500;color:#0E1014;background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 14px;white-space:nowrap;transition:transform .55s cubic-bezier(.2,1.4,.4,1),color .3s,border-color .3s}
+.chain rect,.chain path{fill:none;stroke:url(#chg);stroke-width:7;stroke-linecap:round}
+.chain rect.flat{stroke-width:6}
+.chain .cl,.chain .cr{transition:transform .55s cubic-bezier(.2,1.4,.4,1);transform-box:view-box}
+.chain .cl{transform-origin:226px 45px}.chain .cr{transform-origin:226px 45px}
+.chain .hl,.chain .hr{transition:stroke .3s}
+.chain .sp line{stroke:#F84464;stroke-width:3;stroke-linecap:round;opacity:0}
+.eu-hint{display:block;margin-top:10px;font-size:12.5px;color:var(--faint);transition:opacity .3s}
+.chainwrap:hover .cl,.eureka.broken .cl{transform:translateX(-26px) rotate(-7deg)}
+.chainwrap:hover .cr,.eureka.broken .cr{transform:translateX(26px) rotate(7deg)}
+.chainwrap:hover .hl,.chainwrap:hover .hr,.eureka.broken .hl,.eureka.broken .hr{stroke:#F84464}
+.chainwrap:hover .sp line,.eureka.broken .sp line{animation:euspark .6s ease-out forwards}
+.chainwrap:hover .cw-l,.eureka.broken .cw-l{transform:translateX(-14px) rotate(-3deg);color:#F84464;border-color:#F8446466}
+.chainwrap:hover .cw-r,.eureka.broken .cw-r{transform:translateX(14px) rotate(3deg);color:#F84464;border-color:#F8446466}
+.eureka:has(.chainwrap:hover) .eu-punch,.eureka.broken .eu-punch{color:#F84464}
+.eureka:has(.chainwrap:hover) .eu-hint,.eureka.broken .eu-hint{opacity:0}
+@keyframes euspark{0%{opacity:0;stroke-dasharray:0 40}30%{opacity:1}100%{opacity:0;stroke-dasharray:16 40;stroke-dashoffset:-14}}
+@media(max-width:520px){.chainwrap{flex-direction:column;gap:6px}.chainwrap:hover .cw-l,.eureka.broken .cw-l{transform:translateY(-4px) rotate(-3deg)}.chainwrap:hover .cw-r,.eureka.broken .cw-r{transform:translateY(4px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.chain .cl,.chain .cr,.cw-l,.cw-r{transition:none}.chain .sp line{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1304,6 +1331,22 @@ nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:
 
 <!-- 08 HMW -->
 <section class="sec alt" id="hmw"><div class="w">
+  <div class="eureka rv">
+    <span class="eyebrow kick">Eureka</span>
+    <p class="eu-line">Committing and paying are bundled into one person’s single transaction.</p>
+    <p class="eu-punch">So unbundle them.</p>
+    <div class="chainwrap" tabindex="0" role="button" aria-label="Break the chain between committing and paying">
+      <span class="cw-l">Committing</span>
+      <svg class="chain" viewBox="0 0 472 90" aria-hidden="true">
+          <defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B606B"/><stop offset=".5" stop-color="#1B1E24"/><stop offset="1" stop-color="#3C4049"/></linearGradient></defs>
+          <g class="sp"><line x1="226" y1="31" x2="226" y2="15"/><line x1="235" y1="35" x2="246" y2="23"/><line x1="217" y1="35" x2="206" y2="23"/><line x1="226" y1="59" x2="226" y2="75"/><line x1="235" y1="55" x2="246" y2="67"/><line x1="217" y1="55" x2="206" y2="67"/></g>
+          <g class="cl"><rect class="flat" x="20" y="38" width="76" height="14" rx="7"/><rect x="76" y="25" width="76" height="40" rx="20"/><rect class="flat" x="132" y="38" width="76" height="14" rx="7"/><path class="hl" d="M226,25 H208 A20,20 0 0 0 208,65 H226"/></g>
+          <g class="cr"><path class="hr" d="M226,25 H244 A20,20 0 0 1 244,65 H226"/><rect class="flat" x="244" y="38" width="76" height="14" rx="7"/><rect x="300" y="25" width="76" height="40" rx="20"/><rect class="flat" x="356" y="38" width="76" height="14" rx="7"/></g>
+        </svg>
+      <span class="cw-r">Paying</span>
+    </div>
+    <span class="eu-hint">Hover over the chain</span>
+  </div>
   <div class="hd"><span class="eyebrow kick">What are we really solving?</span></div>
   <div class="hmw">
     <p class="q rv">How might we ensure that <span>no money is lost</span> and users get a <span>less risky way</span> of booking movies together?</p>
@@ -1523,6 +1566,14 @@ document.querySelectorAll('.hs-nav button').forEach(b=>b.onclick=()=>{const c=hs
   bd.querySelector('.bd-rs').addEventListener('click',()=>layout(true));
   new ResizeObserver(()=>{if(Math.abs(bd.clientWidth-lastW)>2)layout(false);}).observe(bd);
   layout(false); if(document.fonts)document.fonts.ready.then(()=>layout(false));
+})();
+
+/* eureka chain: tap / keyboard toggle on any device */
+(function(){const e=document.querySelector('.eureka'); if(!e)return; const c=e.querySelector('.chainwrap');
+  if(matchMedia('(hover:none)').matches)e.querySelector('.eu-hint').textContent='Tap the chain';
+  const t=()=>e.classList.toggle('broken');
+  c.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches)t();});
+  c.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t();}});
 })();
 </script>
 </body>
