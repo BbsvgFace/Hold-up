@@ -952,6 +952,9 @@ nav .nb:hover,nav.solid .nb:hover{background:#F84464;border-color:#F84464;color:
 .byline b{font-family:"Google Sans Flex","Inter",sans-serif;font-weight:500;font-size:clamp(18px,1.8vw,22px);color:#0E1014}
 .byline span{font-size:14.5px;color:var(--body)}
 nav .lg,nav .lg .by{font-family:"Google Sans Flex","Inter",sans-serif}
+nav .lg,nav .lk a,nav .nb{white-space:nowrap}
+@media(max-width:1060px){nav .lk{gap:14px}nav .lk a{font-size:13px}}
+@media(max-width:960px){nav .lk{display:none}}
 </style>
 </head>
 <body>
@@ -963,7 +966,7 @@ nav .lg,nav .lg .by{font-family:"Google Sans Flex","Inter",sans-serif}
     <a href="#interviews">Research</a>
     <a href="#holdup">Hold up</a>
     <a href="#flows">Flows</a>
-    <a href="#metrics">Metrics</a>
+    <a href="#metrics">Success metrics</a>
   </div>
   <a class="nb" href="#holdup">Try the prototype</a>
 </div></nav>
