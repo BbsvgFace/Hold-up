@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>v3 · Hold up — Holding seats for friends who haven't paid yet</title>
+<title>Holding seats for friends who haven't paid yet · Bhargav Ram</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Holding seats for friends who haven't paid yet">
+<meta property="og:description" content="A BookMyShow booking flow that lets you reserve seats for friends before they've paid their share. A product design case study by Bhargav Ram.">
+<meta property="og:url" content="https://hold-up-ruby.vercel.app/">
+<meta property="og:image" content="https://hold-up-ruby.vercel.app/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hold-up-ruby.vercel.app/img/og-cover.jpg">
 <meta name="description" content="A BookMyShow booking flow that lets you reserve seats for friends before they've paid their share.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,7 +190,7 @@ ul.bl li i{font-style:normal;flex:none;width:22px;color:var(--ink);font-size:13p
 /* prototype */
 .pframe{display:flex;justify-content:center;margin-top:30px}
 .pframe iframe{width:420px;height:925px;border:0;background:transparent;max-width:100%}
-@media(max-width:460px){.pframe{overflow:hidden}.pframe iframe{transform:scale(.8);transform-origin:top center;height:1160px;filter:drop-shadow(0 14px 22px rgba(20,22,40,.16)) drop-shadow(0 2px 4px rgba(20,22,40,.08))}}
+@media(max-width:460px){.pframe{overflow:hidden}.pframe iframe{transform:scale(var(--pf-s,.8));transform-origin:top center;height:1160px;width:420px;max-width:none;flex:none;filter:drop-shadow(0 14px 22px rgba(20,22,40,.16)) drop-shadow(0 2px 4px rgba(20,22,40,.08))}}
 
 /* learnings */
 .lg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
@@ -270,6 +279,16 @@ header.hero.heroimg img{display:block;width:100%;height:auto;aspect-ratio:1672/9
 .key i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1.5px solid}
 @media(max-width:600px){.pz .pz-hint{display:none}.pz{height:420px}}
 @media(max-width:560px){.tabs button{padding:8px 11px;font-size:12.5px}}
+
+/* full-screen prototype */
+.fsbtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:100px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 14px/1 var(--F);cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.fsbtn:hover{background:#F84464;border-color:#F84464;box-shadow:0 0 0 4px rgba(248,68,100,.16),0 8px 22px rgba(248,68,100,.45)}
+html.pfs,html.pfs body{overflow:hidden!important;overscroll-behavior:none}
+html.pfs nav{display:none}
+.pframe.fs{position:fixed;inset:0;z-index:2000;margin:0;width:100vw;height:100vh!important;height:100dvh!important;background:#0b0b0e;display:block}
+.pframe.fs iframe{transform:none;filter:none;width:100%;height:100%;max-width:none;display:block}
+.pframe:fullscreen{width:100%;height:100%;background:#0b0b0e}
+@media(hover:none){.fsbtn:hover{background:var(--ink);border-color:var(--ink);box-shadow:none}}
 html{overflow-x:clip;scroll-padding-top:92px}
 </style>
 </head>
@@ -362,6 +381,7 @@ html{overflow-x:clip;scroll-padding-top:92px}
     <span class="eyebrow"><span class="n">05</span>Explore the flow</span>
     <h2>Interactive prototype</h2>
     <p class="b c">Explore the booking from both sides, as the <b>organiser</b> and as the <b>friend</b>.</p>
+    <button class="fsbtn" type="button" id="fsbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Open full screen</button>
   </div>
   <div class="pframe">
     <iframe srcdoc="&lt;!DOCTYPE html&gt;
@@ -1667,6 +1687,51 @@ const _stopNudge=()=&gt;{document.body.classList.remove(&#x27;nudge&#x27;);
 document.addEventListener(&#x27;pointerdown&#x27;,_stopNudge,true);
 document.addEventListener(&#x27;keydown&#x27;,_stopNudge,true);
 &lt;/script&gt;
+&lt;style&gt;
+/* ---- full-screen mode, switched on by the case-study page (postMessage) ----
+   Phones in portrait: the app fills the screen edge to edge. Its width is drawn at 360px and scaled to the
+   phone&#x27;s width (iPhone 375–440, Android 360–412 CSS px), and its height grows to match the phone&#x27;s own
+   aspect ratio (about 19.5:9 on current iPhones, 20:9 on most Androids), so nothing is letterboxed.
+   Larger screens: the framed phone is scaled to fit the window. */
+html.focus,html.focus body{height:100%!important;overflow:hidden!important;overscroll-behavior:none}
+html.focus body{background:#0b0b0e!important;justify-content:center!important;align-items:center!important;padding:0!important;gap:0!important;height:100vh!important;height:100dvh!important}
+html.focus .side{display:none!important}
+html.focus .device{flex:none;height:calc(var(--ph,800px) + 24px);transform:scale(var(--fs-s,1));transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 2px #24242b!important}
+html.focus .phone{height:var(--ph,800px)}
+html.focus.fill .device{width:360px;height:var(--ph);padding:0;border-radius:0;background:#fff;box-shadow:none!important}
+html.focus.fill .phone{border-radius:0}
+html.focus.fill .cam{display:none}
+.fbar{display:none}
+html.focus .fbar{display:flex;position:fixed;z-index:100;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);gap:2px;align-items:center;padding:3px;border-radius:100px;background:rgba(20,20,26,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.25);font-family:var(--fs)}
+html.focus.fill .fbar{top:max(4px,env(safe-area-inset-top))}
+.fbar button{border:0;background:transparent;color:#d9d9e3;font:600 11.5px/1 var(--fs);padding:7px 11px;border-radius:100px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.fbar button.on{background:#F84464;color:#fff}
+.fbar .fx{color:#fff;padding:7px 9px}
+.fbar .fx:hover{background:rgba(255,255,255,.14)}
+&lt;/style&gt;
+&lt;div class=&quot;fbar&quot; role=&quot;toolbar&quot; aria-label=&quot;Prototype controls&quot;&gt;&lt;button data-ff=&quot;org&quot; class=&quot;on&quot;&gt;Organiser&lt;/button&gt;&lt;button data-ff=&quot;fr&quot;&gt;Friend&lt;/button&gt;&lt;button class=&quot;fx&quot; aria-label=&quot;Exit full screen&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M6 6l12 12M18 6L6 18&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;script&gt;
+(function(){
+  const H=document.documentElement, bar=document.querySelector(&quot;.fbar&quot;);
+  const fit=()=&gt;{ if(!H.classList.contains(&quot;focus&quot;)) return;
+    const vv=window.visualViewport, w=vv?vv.width:innerWidth, h=vv?vv.height:innerHeight;
+    const phone=w&lt;=600&amp;&amp;h&gt;=w*1.3;              /* portrait phone */
+    H.classList.toggle(&quot;fill&quot;,phone);
+    if(phone){ const s=w/360, ph=Math.max(560,Math.min(980,Math.round(h/s)));
+      H.style.setProperty(&quot;--fs-s&quot;,s); H.style.setProperty(&quot;--ph&quot;,ph+&quot;px&quot;); }
+    else { const top=44, s=Math.min((w-24)/384,(h-top-16)/824,1.35);
+      H.style.setProperty(&quot;--fs-s&quot;,s); H.style.setProperty(&quot;--ph&quot;,&quot;800px&quot;); }
+  };
+  const syncSeg=f=&gt;bar.querySelectorAll(&quot;[data-ff]&quot;).forEach(b=&gt;b.classList.toggle(&quot;on&quot;,b.dataset.ff===f));
+  const set=on=&gt;{ H.classList.toggle(&quot;focus&quot;,on); if(on){fit();syncSeg((window.state&amp;&amp;state.flow)||&quot;org&quot;);} else {H.classList.remove(&quot;fill&quot;);H.style.removeProperty(&quot;--ph&quot;);H.style.removeProperty(&quot;--fs-s&quot;);} };
+  addEventListener(&quot;message&quot;,e=&gt;{const d=e.data; if(d&amp;&amp;d.hu===&quot;focus&quot;) set(!!d.on);});
+  addEventListener(&quot;resize&quot;,fit); if(window.visualViewport) visualViewport.addEventListener(&quot;resize&quot;,fit);
+  addEventListener(&quot;orientationchange&quot;,()=&gt;setTimeout(fit,250));
+  bar.querySelectorAll(&quot;[data-ff]&quot;).forEach(b=&gt;b.addEventListener(&quot;click&quot;,()=&gt;{syncSeg(b.dataset.ff); startFlow(b.dataset.ff);}));
+  bar.querySelector(&quot;.fx&quot;).addEventListener(&quot;click&quot;,()=&gt;parent.postMessage({hu:&quot;exitFocus&quot;},&quot;*&quot;));
+  addEventListener(&quot;keydown&quot;,e=&gt;{if(e.key===&quot;Escape&quot;&amp;&amp;H.classList.contains(&quot;focus&quot;)) parent.postMessage({hu:&quot;exitFocus&quot;},&quot;*&quot;);});
+})();
+&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 " title="Interactive prototype of the group booking flow"></iframe>
@@ -1941,6 +2006,33 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   document.querySelectorAll('.tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
   document.querySelectorAll('.flowpane').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.t; if(!p.hidden)p.querySelector('.pz')._reset();});
 }));
+</script>
+<script>
+
+/* scale the embedded prototype to the column so the phone is never cropped on small screens */
+(function(){const w=document.querySelector('#proto .pframe'); if(!w) return;
+  const f=()=>{ if(w.classList.contains('fs')) return; const s=Math.min(.8,(w.clientWidth-8)/420); w.style.setProperty('--pf-s',s.toFixed(4)); w.style.height=Math.ceil(1160*s)+'px'; };
+  f(); new ResizeObserver(f).observe(w); addEventListener('resize',f,{passive:true}); w._fit=f; })();
+/* full-screen prototype: the same iframe expands to cover the screen, so the flow keeps its state */
+(function(){
+  const btn=document.getElementById('fsbtn'), wrap=document.querySelector('#proto .pframe'), fr=wrap&&wrap.querySelector('iframe');
+  if(!btn||!fr) return;
+  let on=false, viaAPI=false, pushed=false;
+  const iOS=/iP(hone|od|ad)/.test(navigator.platform)||(navigator.userAgent.includes('Mac')&&'ontouchend' in document);
+  const tell=v=>{try{fr.contentWindow.postMessage({hu:'focus',on:v},'*');}catch(_){}};
+  function enter(){ if(on) return; on=true; wrap.classList.add('fs'); document.documentElement.classList.add('pfs'); tell(true);
+    if(!iOS&&wrap.requestFullscreen){ wrap.requestFullscreen({navigationUI:'hide'}).then(()=>{viaAPI=true;}).catch(()=>{}); }
+    history.pushState({pfs:1},''); pushed=true; }
+  function exit(fromPop){ if(!on) return; on=false; wrap.classList.remove('fs'); document.documentElement.classList.remove('pfs'); tell(false);
+    if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); } viaAPI=false;
+    if(pushed&&!fromPop){ pushed=false; history.back(); } else pushed=false;
+    if(wrap._fit) wrap._fit(); wrap.scrollIntoView({block:'center'}); }
+  btn.addEventListener('click',enter);
+  addEventListener('message',e=>{ if(e.source===fr.contentWindow&&e.data&&e.data.hu==='exitFocus') exit(); });
+  document.addEventListener('fullscreenchange',()=>{ if(viaAPI&&!document.fullscreenElement) exit(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&on) exit(); });
+  addEventListener('popstate',()=>{ if(on) exit(true); });
+})();
 </script>
 </body>
 </html>
