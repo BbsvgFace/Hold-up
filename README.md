@@ -21,4 +21,8 @@ Each version also has its own branch: `v1` (the last commit where v1 was the liv
 
 Static site: no build step. Deploys on Vercel as-is.
 
+## Portfolio (Framer)
+
+The case study is also a page on bhargavramch.com (`/bookmyshow-hold-up`). `framer/` holds the Framer code components built from `index.html`, the media they use and how the page is put together; rebuild them with `node tools/build_framer.js`. See [`framer/README.md`](framer/README.md).
+
 Design concept only, not affiliated with BookMyShow, Zomato, Swiggy or PVR INOX.
